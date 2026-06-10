@@ -51,11 +51,8 @@ RUN poetry config virtualenvs.create false \
 # Install Playwright browsers
 RUN playwright install chromium
 
-# Copy backend application code
+# Copy backend application code (includes backend/schemas/ -> /app/schemas/)
 COPY backend/ ./
-
-# Copy schemas directory (needed for validation)
-COPY schemas/ ./schemas/
 
 # Create necessary directories
 RUN mkdir -p uploads outputs logs cache/classifications cache/checkpoints cache/xlsx_images
