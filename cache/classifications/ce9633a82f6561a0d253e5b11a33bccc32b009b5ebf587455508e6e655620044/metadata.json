@@ -1,0 +1,20 @@
+{
+  "cache_key": "ce9633a82f6561a0d253e5b11a33bccc32b009b5ebf587455508e6e655620044",
+  "original_file": "/tmp/pytest-of-arunkumart/pytest-0/test_full_pipeline_without_val0/input.xml",
+  "file_name": "input.xml",
+  "cached_at": "2026-05-20T10:49:22.823059",
+  "source_metadata": {
+    "root_id": "IBC2024P1_body"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "total_tokens_used": 0,
+    "total_cost": 0.0,
+    "total_flagged_for_review": 0,
+    "average_tokens_per_call": 0
+  },
+  "cache_version": "1.0"
+}

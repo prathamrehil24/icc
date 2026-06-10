@@ -1,0 +1,20 @@
+{
+  "cache_key": "98faff2d1fade6109345cb1c18a9d5b5a7730f3e0241370490e57ed9c1d76d04",
+  "original_file": "uploads/icc_810978b9_ICC5002020P1.xml",
+  "file_name": "icc_810978b9_ICC5002020P1.xml",
+  "cached_at": "2026-05-28T08:08:06.578519",
+  "source_metadata": {
+    "title": "Standard for the Design and Construction of Storm Shelters Standard"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 7,
+    "total_input_tokens": 46113,
+    "total_output_tokens": 39660,
+    "total_tokens_used": 85773,
+    "total_cost": 0.0819,
+    "total_flagged_for_review": 49,
+    "average_tokens_per_call": 12253
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "cache_key": "47970529b8a03d439ffcd434766f4f9f212e00b317bdcd40092fda10a1c39bd2",
+  "original_file": "/app/uploads/icc_f16c3c49_IRCComm2021P1.xml",
+  "file_name": "icc_f16c3c49_IRCComm2021P1.xml",
+  "cached_at": "2026-06-09T10:11:49.411029",
+  "source_metadata": {
+    "title": "2021 International Residential Code and Commentary"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 107,
+    "total_input_tokens": 685144,
+    "total_output_tokens": 594914,
+    "total_tokens_used": 1280058,
+    "total_cost": 1.2259,
+    "total_flagged_for_review": 1193,
+    "average_tokens_per_call": 11963
+  },
+  "cache_version": "1.0"
+}

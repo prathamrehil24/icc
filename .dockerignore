@@ -1,0 +1,70 @@
+# Root level .dockerignore for docker-compose builds
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+docs/
+guides/
+examples/
+Review/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Generated/Runtime data
+uploads/
+outputs/
+logs/
+cache/
+htmlcov/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+node_modules/
+coverage/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.egg-info/
+
+# Project specific directories (not needed in image)
+expect/
+patches/
+IGCC2018P2/
+schema-client/

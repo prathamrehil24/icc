@@ -1,0 +1,20 @@
+{
+  "cache_key": "bf77b861467a8ef9c5d9bb122e7c25af78038444247a35a96f671c60d2ea6434",
+  "original_file": "uploads/icc_b30e5f0b_IBC2021P1.xml",
+  "file_name": "icc_b30e5f0b_IBC2021P1.xml",
+  "cached_at": "2026-05-16T06:50:54.327848",
+  "source_metadata": {
+    "title": "2021 International Building Code"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 105,
+    "total_input_tokens": 707636,
+    "total_output_tokens": 620300,
+    "total_tokens_used": 1327936,
+    "total_cost": 1.2755,
+    "total_flagged_for_review": 574,
+    "average_tokens_per_call": 12647
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,92 @@
+{
+  "job_id": "6f729609-c3fc-4245-ab82-e805b0e5b426",
+  "timestamp": "2026-05-15T14:58:39.819523",
+  "input_file": "icc_d4718a4b_AISC90220W2019P1.xml",
+  "model": "Claude Sonnet 4",
+  "tokens": {
+    "total": 473866,
+    "api_calls": 63,
+    "avg_tokens_per_call": 7521.68
+  },
+  "costs": {
+    "total_usd": 0.4352,
+    "cost_per_api_call": 0.006908,
+    "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 498031,
+      "elements_with_id": 66,
+      "unique_tags": 28,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "link": 1,
+        "body": 1,
+        "section": 50,
+        "p": 135,
+        "span": 111005,
+        "img": 629,
+        "br": 2,
+        "h1": 45,
+        "table": 610,
+        "tbody": 610,
+        "tr": 29356,
+        "td": 270896,
+        "h2": 1,
+        "div": 73,
+        "ol": 5,
+        "li": 11,
+        "nav": 1,
+        "a": 71,
+        "sub": 51769,
+        "header": 5,
+        "figure": 574,
+        "figcaption": 20,
+        "thead": 609,
+        "th": 25566,
+        "sup": 5983
+      }
+    },
+    "normalizer": {
+      "total_nodes": 483431,
+      "structural_nodes": 264,
+      "inline_nodes": 481920,
+      "metadata_nodes": 47,
+      "list_nodes": 5,
+      "table_nodes": 610,
+      "image_nodes": 574,
+      "nodes_with_title_info": 47,
+      "max_nesting_level": 13
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 24,
+      "transformed_ids": 45
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 498031,
+    "processing_time_seconds": 0
+  }
+}

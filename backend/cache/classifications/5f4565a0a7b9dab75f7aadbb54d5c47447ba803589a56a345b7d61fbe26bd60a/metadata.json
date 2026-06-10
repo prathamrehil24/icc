@@ -1,0 +1,20 @@
+{
+  "cache_key": "5f4565a0a7b9dab75f7aadbb54d5c47447ba803589a56a345b7d61fbe26bd60a",
+  "original_file": "uploads/icc_ce562e9d_AISC90220W2019P1.xml",
+  "file_name": "icc_ce562e9d_AISC90220W2019P1.xml",
+  "cached_at": "2026-05-21T07:26:15.105762",
+  "source_metadata": {
+    "title": "P902-20W Companion to the AISC Steel Construction Manual Volume 2: Design Tables"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 1,
+    "total_input_tokens": 6120,
+    "total_output_tokens": 6270,
+    "total_tokens_used": 12390,
+    "total_cost": 0.0125,
+    "total_flagged_for_review": 22,
+    "average_tokens_per_call": 12390
+  },
+  "cache_version": "1.0"
+}

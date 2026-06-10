@@ -1,0 +1,102 @@
+{
+  "job_id": "3eceeecc-a9de-4b82-ad6d-8f8f25e04dd1",
+  "timestamp": "2026-05-28T08:08:07.405343",
+  "input_file": "icc_810978b9_ICC5002020P1.xml",
+  "model": "GPT-5 Mini",
+  "tokens": {
+    "input": 46113,
+    "output": 39660,
+    "total": 85773,
+    "api_calls": 7,
+    "avg_tokens_per_call": 12253.29
+  },
+  "costs": {
+    "total_usd": 0.0819,
+    "cost_per_api_call": 0.0117,
+    "pricing": {
+      "input_per_1m": 0.4,
+      "output_per_1m": 1.6
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 6556,
+      "elements_with_id": 539,
+      "unique_tags": 36,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "link": 1,
+        "body": 1,
+        "section": 397,
+        "p": 1007,
+        "span": 2472,
+        "img": 63,
+        "br": 118,
+        "h1": 375,
+        "h2": 8,
+        "a": 397,
+        "figure": 39,
+        "table": 19,
+        "thead": 9,
+        "tr": 60,
+        "th": 23,
+        "tbody": 19,
+        "td": 122,
+        "nav": 1,
+        "ol": 73,
+        "li": 269,
+        "header": 10,
+        "div": 404,
+        "sub": 31,
+        "sup": 20,
+        "math": 31,
+        "mrow": 92,
+        "mn": 73,
+        "mi": 190,
+        "mo": 92,
+        "msub": 62,
+        "mtext": 36,
+        "figcaption": 38,
+        "aside": 1
+      }
+    },
+    "normalizer": {
+      "total_nodes": 6395,
+      "structural_nodes": 1819,
+      "inline_nodes": 3792,
+      "metadata_nodes": 384,
+      "list_nodes": 73,
+      "table_nodes": 19,
+      "image_nodes": 39,
+      "nodes_with_title_info": 384,
+      "max_nesting_level": 15
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 392,
+      "transformed_ids": 422
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 6556,
+    "processing_time_seconds": 0
+  }
+}

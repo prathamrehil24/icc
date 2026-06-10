@@ -1,0 +1,14 @@
+{
+  "job_id": "1956acb3-31aa-4c2a-985d-aea2e3b9427f",
+  "status": "processing",
+  "created_at": "2026-05-15T12:08:30.985831",
+  "updated_at": "2026-05-15T12:08:30.988976",
+  "input_filename": "test.xml",
+  "output_filename": null,
+  "error_message": null,
+  "progress": 50,
+  "current_stage": null,
+  "stage_detail": null,
+  "statistics": null,
+  "validation_enabled": true
+}

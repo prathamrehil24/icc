@@ -1,0 +1,20 @@
+{
+  "cache_key": "127bd14f7bedb5cc006c3755c9c7e4877f066d7d85fb16b86deb25d6a27077b8",
+  "original_file": "/app/uploads/icc_ed40644f_CAAC2022P2.xml",
+  "file_name": "icc_ed40644f_CAAC2022P2.xml",
+  "cached_at": "2026-06-09T09:50:54.025600",
+  "source_metadata": {
+    "title": "2022 California Administrative Code"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 14,
+    "total_input_tokens": 95497,
+    "total_output_tokens": 81548,
+    "total_tokens_used": 177045,
+    "total_cost": 0.1687,
+    "total_flagged_for_review": 169,
+    "average_tokens_per_call": 12646
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "cache_key": "d752c70861dacc897b520d6e9e73b8c9dced9668e13688f8cb316985f13bc21f",
+  "original_file": "uploads/icc_852adee7_CRHIRC2024P1.xml",
+  "file_name": "icc_852adee7_CRHIRC2024P1.xml",
+  "cached_at": "2026-05-21T10:59:30.594352",
+  "source_metadata": {
+    "title": "2024 IRC Revision History"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 12,
+    "total_input_tokens": 77363,
+    "total_output_tokens": 54142,
+    "total_tokens_used": 131505,
+    "total_cost": 0.1176,
+    "total_flagged_for_review": 120,
+    "average_tokens_per_call": 10958
+  },
+  "cache_version": "1.0"
+}

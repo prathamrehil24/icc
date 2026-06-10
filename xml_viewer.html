@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ICC XML Output Viewer</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --border: #e0e0e0;
+    --text: #222;
+    --muted: #666;
+    --accent: #0b66c2;
+    --inserted-bg: #fff8c5;
+    --inserted-border: #d4a72c;
+    --deleted-bg: #ffeef0;
+    --deleted-text: #b00020;
+    --code-bg: #f4f4f4;
+    --table-border: #bbb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .spacer { flex: 1; }
+  header label.file-btn {
+    background: var(--accent); color: white; padding: 6px 12px; border-radius: 4px;
+    cursor: pointer; font-size: 13px;
+  }
+  header label.file-btn input { display: none; }
+  header button, header select, header input[type="search"] {
+    padding: 6px 10px; border: 1px solid var(--border); background: white;
+    border-radius: 4px; font-size: 13px; cursor: pointer;
+  }
+  header input[type="search"] { min-width: 220px; cursor: text; }
+  header .stat { font-size: 12px; color: var(--muted); }
+
+  main {
+    display: grid; grid-template-columns: 280px 1fr; gap: 0;
+    height: calc(100vh - 53px);
+  }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border);
+    overflow: auto; padding: 8px; font-size: 13px;
+  }
+  aside h2 { font-size: 12px; text-transform: uppercase; color: var(--muted); margin: 8px 4px; letter-spacing: 0.5px; }
+  aside ul { list-style: none; padding-left: 14px; margin: 0; }
+  aside li { margin: 2px 0; }
+  aside a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  aside a:hover { text-decoration: underline; }
+
+  #content {
+    overflow: auto;
+    padding: 28px 48px;
+    background: white;
+  }
+  #content.raw {
+    padding: 16px;
+    background: var(--code-bg);
+  }
+  #content pre.raw-xml {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+  }
+
+  /* Rendered XML styles */
+  .rendered h1.doc-title { font-size: 28px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+  .rendered .metadata {
+    background: #f0f7ff; border-left: 4px solid var(--accent);
+    padding: 10px 14px; margin: 12px 0; font-size: 13px;
+  }
+  .rendered .metadata dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+  .rendered .metadata dt { color: var(--muted); }
+  .rendered .metadata dd { margin: 0; }
+
+  .rendered section { margin: 20px 0; padding-left: 4px; }
+  .rendered section[data-level="0"] > .sec-title { font-size: 24px; font-weight: 700; margin: 24px 0 12px; }
+  .rendered section[data-level="1"] > .sec-title { font-size: 20px; font-weight: 700; margin: 20px 0 10px; }
+  .rendered section[data-level="2"] > .sec-title { font-size: 17px; font-weight: 700; margin: 16px 0 8px; }
+  .rendered section[data-level="3"] > .sec-title { font-size: 15px; font-weight: 700; margin: 12px 0 6px; }
+  .rendered .sec-number { color: var(--muted); margin-right: 6px; }
+
+  .rendered p { line-height: 1.55; margin: 8px 0; }
+  .rendered p[data-indent="yes"] { text-indent: 1.6em; }
+
+  .rendered .insert {
+    background: var(--inserted-bg);
+    border-bottom: 1px dotted var(--inserted-border);
+    padding: 0 1px;
+  }
+  .rendered .delete {
+    background: var(--deleted-bg);
+    color: var(--deleted-text);
+    text-decoration: line-through;
+    padding: 0 1px;
+  }
+  .rendered .change-marker {
+    display: inline-block; font-size: 10px; color: var(--inserted-border);
+    margin-left: 4px; vertical-align: super;
+  }
+
+  .rendered table {
+    border-collapse: collapse; margin: 12px 0;
+    border: 1px solid var(--table-border); font-size: 13px;
+  }
+  .rendered th, .rendered td {
+    border: 1px solid var(--table-border); padding: 6px 10px; vertical-align: top;
+  }
+  .rendered th { background: #f0f0f0; }
+
+  .rendered ul, .rendered ol { padding-left: 28px; }
+  .rendered ul[data-type="none"] { list-style: none; padding-left: 14px; }
+  .rendered ul[data-type="none"] > li { position: relative; padding-left: 16px; }
+  .rendered ul[data-type="none"] > li::before {
+    content: "•"; position: absolute; left: 0; color: var(--muted);
+  }
+
+  .rendered emphasis, .rendered .emphasis { font-style: italic; }
+  .rendered .ref, .rendered a.xref {
+    color: var(--accent); text-decoration: none; border-bottom: 1px dashed var(--accent);
+  }
+
+  .rendered figure { margin: 16px 0; padding: 12px; border: 1px solid var(--border); background: #fafafa; }
+  .rendered figure figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  .rendered .definition { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: #f7faff; }
+  .rendered .term { font-weight: 700; }
+
+  /* Validation panel */
+  #validation {
+    padding: 8px 16px; background: #fff4e5; border-bottom: 1px solid #f0c187;
+    font-size: 13px; color: #663c00;
+    display: none;
+  }
+  #validation.ok { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; display: block; }
+  #validation.err { background: #ffebee; color: #b71c1c; border-color: #ef9a9a; display: block; }
+  #validation pre { margin: 4px 0 0; white-space: pre-wrap; font-size: 12px; }
+
+  /* Search highlight */
+  mark.search-hit { background: #ffe082; padding: 0 1px; }
+
+  /* Empty state */
+  .empty { text-align: center; color: var(--muted); padding: 80px 20px; }
+  .empty h2 { font-weight: 500; }
+  .empty p { font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ICC XML Output Viewer</h1>
+  <label class="file-btn">
+    Load XML file
+    <input type="file" id="fileInput" accept=".xml,text/xml,application/xml" />
+  </label>
+  <button id="toggleView" disabled>Show raw XML</button>
+  <button id="toggleChanges">Hide change marks</button>
+  <input type="search" id="searchBox" placeholder="Search text..." disabled />
+  <span class="spacer"></span>
+  <span class="stat" id="stat"></span>
+</header>
+
+<div id="validation"></div>
+
+<main>
+  <aside id="toc">
+    <h2>Table of Contents</h2>
+    <div id="tocContent" class="empty" style="padding:20px;">Load an XML file to see sections.</div>
+  </aside>
+  <div id="content">
+    <div class="empty">
+      <h2>No file loaded</h2>
+      <p>Click <strong>Load XML file</strong> above to render a converted ICC XML output.</p>
+      <p>Drag &amp; drop an XML file anywhere on this window also works.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  const fileInput = document.getElementById('fileInput');
+  const toggleView = document.getElementById('toggleView');
+  const toggleChanges = document.getElementById('toggleChanges');
+  const searchBox = document.getElementById('searchBox');
+  const content = document.getElementById('content');
+  const tocContent = document.getElementById('tocContent');
+  const validation = document.getElementById('validation');
+  const stat = document.getElementById('stat');
+
+  let currentRawXml = '';
+  let currentDoc = null;
+  let viewMode = 'rendered'; // or 'raw'
+  let showChanges = true;
+
+  // -------------- File loading --------------
+  fileInput.addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (f) loadFile(f);
+  });
+
+  // Drag & drop
+  window.addEventListener('dragover', (e) => { e.preventDefault(); });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  function loadFile(f) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentRawXml = reader.result;
+      parseAndRender(currentRawXml, f.name);
+    };
+    reader.onerror = () => showValidation('err', 'Failed to read file');
+    reader.readAsText(f);
+  }
+
+  // -------------- Parsing --------------
+  function parseAndRender(text, name) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, 'application/xml');
+    const errNode = doc.querySelector('parsererror');
+    if (errNode) {
+      currentDoc = null;
+      showValidation('err', 'XML parse error:\n' + errNode.textContent.trim());
+      content.innerHTML = '<div class="empty"><h2>Invalid XML</h2><p>See error above.</p></div>';
+      tocContent.innerHTML = '';
+      stat.textContent = '';
+      toggleView.disabled = true;
+      searchBox.disabled = true;
+      return;
+    }
+    currentDoc = doc;
+    const root = doc.documentElement;
+    const counts = countElements(root);
+    showValidation('ok', `Parsed "${name}" successfully — root <${root.localName}>, ${counts.sections} sections, ${counts.paragraphs} paragraphs, ${counts.inserts} <insert>, ${counts.tables} tables.`);
+    stat.textContent = `${(text.length / 1024).toFixed(1)} KB`;
+    toggleView.disabled = false;
+    searchBox.disabled = false;
+    viewMode = 'rendered';
+    toggleView.textContent = 'Show raw XML';
+    renderCurrent();
+    buildToc(root);
+  }
+
+  function countElements(root) {
+    return {
+      sections: root.getElementsByTagNameNS('*', 'section').length,
+      paragraphs: root.getElementsByTagNameNS('*', 'p').length,
+      inserts: root.getElementsByTagNameNS('*', 'insert').length,
+      tables: root.getElementsByTagNameNS('*', 'table').length,
+    };
+  }
+
+  function showValidation(kind, msg) {
+    validation.className = kind;
+    validation.innerHTML = '';
+    const pre = document.createElement('pre');
+    pre.textContent = msg;
+    validation.appendChild(pre);
+  }
+
+  // -------------- Rendering --------------
+  function renderCurrent() {
+    if (!currentDoc) return;
+    content.classList.remove('raw');
+    if (viewMode === 'raw') {
+      content.classList.add('raw');
+      const pre = document.createElement('pre');
+      pre.className = 'raw-xml';
+      pre.textContent = formatXml(currentRawXml);
+      content.innerHTML = '';
+      content.appendChild(pre);
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'rendered';
+    renderNode(currentDoc.documentElement, wrap);
+    content.innerHTML = '';
+    content.appendChild(wrap);
+    if (!showChanges) wrap.classList.add('hide-changes');
+    applyChangeVisibility();
+  }
+
+  function renderNode(node, parent) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const txt = node.nodeValue;
+      if (txt && txt.trim()) parent.appendChild(document.createTextNode(txt));
+      else if (txt) parent.appendChild(document.createTextNode(' '));
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+    const tag = node.localName;
+    let el;
+    switch (tag) {
+      case 'publication':
+      case 'volume':
+      case 'frontmatter':
+      case 'bodymatter':
+      case 'backmatter':
+      case 'chapter':
+      case 'part':
+      case 'appendix':
+      case 'preface':
+      case 'copyright-page':
+      case 'body':
+        el = document.createElement('div');
+        el.className = 'block ' + tag;
+        if (node.id) el.id = node.id;
+        renderChildren(node, el);
+        break;
+      case 'metadata': {
+        el = document.createElement('div');
+        el.className = 'metadata';
+        const dl = document.createElement('dl');
+        node.querySelectorAll(':scope > meta').forEach(m => {
+          const dt = document.createElement('dt');
+          dt.textContent = m.getAttribute('name') || '';
+          const dd = document.createElement('dd');
+          dd.textContent = m.textContent;
+          dl.appendChild(dt); dl.appendChild(dd);
+        });
+        el.appendChild(dl);
+        break;
+      }
+      case 'titlegroup':
+        el = document.createElement('div');
+        el.className = 'titlegroup';
+        renderChildren(node, el);
+        break;
+      case 'section': {
+        el = document.createElement('section');
+        const lvl = node.getAttribute('disp-level') || depthOf(node, 'section') - 1;
+        el.setAttribute('data-level', String(lvl));
+        if (node.id) el.id = node.id;
+        // Render title from <titlegroup>
+        const tg = node.querySelector(':scope > titlegroup');
+        if (tg) {
+          const title = document.createElement('div');
+          title.className = 'sec-title';
+          const num = tg.querySelector(':scope > number');
+          if (num) {
+            const ns = document.createElement('span');
+            ns.className = 'sec-number';
+            renderChildren(num, ns);
+            title.appendChild(ns);
+          }
+          const t = tg.querySelector(':scope > title');
+          if (t) renderChildren(t, title);
+          el.appendChild(title);
+        }
+        // Body / remaining children
+        Array.from(node.children).forEach(c => {
+          if (c.localName === 'titlegroup') return;
+          renderNode(c, el);
+        });
+        break;
+      }
+      case 'title':
+      case 'number':
+        // top-level titles outside <section>
+        if (parent.classList && parent.classList.contains('titlegroup')) {
+          el = document.createElement(tag === 'title' ? 'h1' : 'span');
+          if (tag === 'title') el.className = 'doc-title';
+          renderChildren(node, el);
+        } else {
+          el = document.createElement('span');
+          renderChildren(node, el);
+        }
+        break;
+      case 'p':
+        el = document.createElement('p');
+        if (node.getAttribute('indent') === 'yes') el.setAttribute('data-indent', 'yes');
+        renderChildren(node, el);
+        break;
+      case 'insert':
+        el = document.createElement('span');
+        el.className = 'insert change-node';
+        const ci = node.getAttribute('data-changed-in');
+        if (ci) el.title = 'Changed in: ' + ci;
+        renderChildren(node, el);
+        break;
+      case 'delete':
+        el = document.createElement('span');
+        el.className = 'delete change-node';
+        renderChildren(node, el);
+        break;
+      case 'emphasis':
+      case 'italic':
+        el = document.createElement('em');
+        renderChildren(node, el);
+        break;
+      case 'bold':
+      case 'strong':
+        el = document.createElement('strong');
+        renderChildren(node, el);
+        break;
+      case 'sup':
+        el = document.createElement('sup');
+        renderChildren(node, el);
+        break;
+      case 'sub':
+        el = document.createElement('sub');
+        renderChildren(node, el);
+        break;
+      case 'br':
+        el = document.createElement('br');
+        break;
+      case 'ul':
+        el = document.createElement('ul');
+        if (node.getAttribute('type')) el.setAttribute('data-type', node.getAttribute('type'));
+        renderChildren(node, el);
+        break;
+      case 'ol':
+        el = document.createElement('ol');
+        renderChildren(node, el);
+        break;
+      case 'li':
+        el = document.createElement('li');
+        renderChildren(node, el);
+        break;
+      case 'table':
+        el = document.createElement('table');
+        renderChildren(node, el);
+        break;
+      case 'thead': case 'tbody': case 'tfoot': case 'tr':
+        el = document.createElement(tag);
+        renderChildren(node, el);
+        break;
+      case 'th': case 'td':
+        el = document.createElement(tag);
+        if (node.getAttribute('colspan')) el.colSpan = node.getAttribute('colspan');
+        if (node.getAttribute('rowspan')) el.rowSpan = node.getAttribute('rowspan');
+        renderChildren(node, el);
+        break;
+      case 'url':
+      case 'xref':
+      case 'ICC-publication-ref': {
+        el = document.createElement('a');
+        el.className = 'xref';
+        const href = node.getAttribute('href') || node.getAttribute('rid') || '';
+        if (href) el.href = href.startsWith('#') ? href : ('#' + href.replace(/^#/, ''));
+        renderChildren(node, el);
+        break;
+      }
+      case 'figure':
+        el = document.createElement('figure');
+        renderChildren(node, el);
+        break;
+      case 'caption':
+      case 'figcaption':
+        el = document.createElement('figcaption');
+        renderChildren(node, el);
+        break;
+      case 'graphic':
+      case 'image': {
+        el = document.createElement('img');
+        const href = node.getAttribute('href') || node.getAttribute('src') || '';
+        el.alt = node.getAttribute('alt') || '';
+        if (href) el.src = href;
+        el.style.maxWidth = '100%';
+        break;
+      }
+      case 'definition':
+      case 'def-item':
+        el = document.createElement('div');
+        el.className = 'definition';
+        renderChildren(node, el);
+        break;
+      case 'term':
+        el = document.createElement('span');
+        el.className = 'term';
+        renderChildren(node, el);
+        break;
+      case 'meta':
+        return; // handled in metadata block
+      default:
+        // Fallback: render as div w/ tag class, keep children
+        el = document.createElement('div');
+        el.className = 'x-' + tag;
+        el.setAttribute('data-tag', tag);
+        renderChildren(node, el);
+    }
+    if (el) parent.appendChild(el);
+  }
+
+  function renderChildren(node, target) {
+    node.childNodes.forEach(c => renderNode(c, target));
+  }
+
+  function depthOf(node, tag) {
+    let d = 0; let n = node.parentNode;
+    while (n && n.nodeType === 1) {
+      if (n.localName === tag) d++;
+      n = n.parentNode;
+    }
+    return d;
+  }
+
+  // -------------- TOC --------------
+  function buildToc(root) {
+    tocContent.classList.remove('empty');
+    tocContent.removeAttribute('style');
+    const ul = document.createElement('ul');
+    const sections = root.querySelectorAll('section, chapter, part, appendix, preface');
+    if (!sections.length) {
+      tocContent.innerHTML = '<div style="color:#888;padding:10px;">No sections found.</div>';
+      return;
+    }
+    // Build a flat TOC scoped to top-level structural elements
+    sections.forEach(sec => {
+      const lvl = parseInt(sec.getAttribute('disp-level') || '0', 10);
+      if (lvl > 2) return; // limit
+      const li = document.createElement('li');
+      li.style.marginLeft = (lvl * 10) + 'px';
+      const a = document.createElement('a');
+      const tg = sec.querySelector(':scope > titlegroup > title');
+      a.textContent = (tg ? tg.textContent : sec.localName).trim().slice(0, 80) || sec.localName;
+      a.onclick = () => {
+        const id = sec.id;
+        if (!id) return;
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    tocContent.innerHTML = '';
+    tocContent.appendChild(ul);
+  }
+
+  // -------------- Toggles --------------
+  toggleView.addEventListener('click', () => {
+    viewMode = viewMode === 'rendered' ? 'raw' : 'rendered';
+    toggleView.textContent = viewMode === 'rendered' ? 'Show raw XML' : 'Show rendered';
+    renderCurrent();
+  });
+
+  toggleChanges.addEventListener('click', () => {
+    showChanges = !showChanges;
+    toggleChanges.textContent = showChanges ? 'Hide change marks' : 'Show change marks';
+    applyChangeVisibility();
+  });
+
+  function applyChangeVisibility() {
+    const rendered = content.querySelector('.rendered');
+    if (!rendered) return;
+    rendered.querySelectorAll('.insert').forEach(el => {
+      el.style.background = showChanges ? '' : 'transparent';
+      el.style.borderBottom = showChanges ? '' : 'none';
+    });
+    rendered.querySelectorAll('.delete').forEach(el => {
+      el.style.display = showChanges ? '' : 'none';
+    });
+  }
+
+  // -------------- Search --------------
+  let lastSearch = '';
+  searchBox.addEventListener('input', () => {
+    const q = searchBox.value.trim();
+    if (q === lastSearch) return;
+    lastSearch = q;
+    clearHighlights();
+    if (!q) return;
+    highlight(content, q);
+  });
+
+  function clearHighlights() {
+    content.querySelectorAll('mark.search-hit').forEach(m => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function highlight(root, query) {
+    const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => n.nodeValue && re.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+    });
+    const targets = [];
+    let n;
+    while ((n = walker.nextNode())) targets.push(n);
+    let first = null;
+    targets.forEach(textNode => {
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      const text = textNode.nodeValue;
+      text.replace(re, (match, idx) => {
+        if (idx > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, idx)));
+        const mark = document.createElement('mark');
+        mark.className = 'search-hit';
+        mark.textContent = match;
+        frag.appendChild(mark);
+        if (!first) first = mark;
+        lastIdx = idx + match.length;
+        return match;
+      });
+      if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // -------------- Pretty-print raw XML --------------
+  function formatXml(xml) {
+    const PADDING = '  ';
+    const reg = /(>)(<)(\/*)/g;
+    let formatted = '';
+    let pad = 0;
+    xml = xml.replace(reg, '$1\n$2$3');
+    xml.split('\n').forEach(line => {
+      let indent = 0;
+      if (line.match(/.+<\/\w[^>]*>$/)) {
+        indent = 0;
+      } else if (line.match(/^<\/\w/)) {
+        if (pad !== 0) pad -= 1;
+      } else if (line.match(/^<\w([^>]*[^\/])?>.*$/) && !line.match(/<.+\/>/)) {
+        indent = 1;
+      } else {
+        indent = 0;
+      }
+      formatted += PADDING.repeat(pad) + line + '\n';
+      pad += indent;
+    });
+    return formatted.trim();
+  }
+})();
+</script>
+</body>
+</html>

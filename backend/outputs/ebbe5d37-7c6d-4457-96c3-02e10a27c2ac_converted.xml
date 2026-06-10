@@ -1,0 +1,3894 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<publication xmlns="https://schema.iccsafe.org/book/schema/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:ns1="https://schema.iccsafe.org/book/schema/1.0" id="AISC90220W2019V1.0" schema-version="1.29.04" schematron-version="BC01.00.07" xsi:schemaLocation="https://schema.iccsafe.org/book/schema/1.0 ../../SchemaDevelopment/Schema2.0/schema/icc-schema.xsd">
+  <volume id="AISC90220W2019V1.0_Vo1">
+    <metadata>
+      <meta name="schematron-ruleset">Standards</meta>
+      <meta name="title">P902-20W Companion to the AISC Steel Construction Manual Volume 2: Design Tables</meta>
+      <meta name="edition">First Edition</meta>
+      <meta name="parent-document">AISC90220W2019V1.0</meta>
+      <meta name="publication-id">AISC90220W2019V1.0</meta>
+      <meta name="publication-abbrev">AISC</meta>
+      <meta name="year">2019</meta>
+      <meta name="version">Version 1.0</meta>
+      <meta name="output-type">DCP/Evolve</meta>
+      <meta name="date-origin">2026-05-14</meta>
+      <meta name="origin">DCL</meta>
+      <meta name="modified-by">DCL</meta>
+      <meta name="date-updated">2026-05-14</meta>
+    </metadata>
+    <titlegroup>
+      <title>P902-20W Companion to the AISC Steel Construction Manual Volume 2: Design Tables</title>
+    </titlegroup>
+    <frontmatter id="AISC90220W2019V1.0_Vo1_Fm">
+      <section disp-level="1">
+        <body>
+          <p></p>
+          <p></p>
+        </body>
+      </section>
+      <copyright-page>
+        <p>AISC © 2019
+  by
+American Institute of Steel Construction</p>
+        <legalnotice>
+          <p role="rights-icc">
+            <emphasis>All rights reserved. This publication or any part thereof must not be reproduced in any form without the written permission of the publisher. The AISC logo is a registered trademark of AISC.</emphasis>
+          </p>
+        </legalnotice>
+        <p>The information presented in this publication has been prepared following recognized principles of design and construction. While it is believed to be accurate, this information should not be used or relied upon for any specific application without competent professional examination and verification of its accuracy, suitability and applicability by a licensed engineer or architect. The publication of this information is not a representation or warranty on the part of the American Institute of Steel Construction, its officers, agents, employees or committee members, or of any other person named herein, that this information is suitable for any general or particular use, or of freedom from infringement of any patent or patents. All representations or warranties, express or implied, other than as stated above, are specifically disclaimed. Anyone making use of the information presented in this publication assumes all liability arising from such use.</p>
+        <p>Caution must be exercised when relying upon standards and guidelines developed by other bodies and incorporated by reference herein since such material may be modified or amended from time to time subsequent to the printing of this edition. The American Institute of Steel Construction bears no responsibility for such material other than to refer to it and incorporate it by reference at the time of the initial publication of this edition.</p>
+        <p>Printed in the United States of America</p>
+      </copyright-page>
+      <section id="AISC90220W2019V1.0_Vo1_Pref" disp-level="1">
+        <titlegroup>
+          <title>PREFACE</title>
+        </titlegroup>
+        <body>
+          <p>The objective of this Companion is to provide additional design tables beyond what are incorporated into the 15th Edition AISC <emphasis>Steel Construction Manual.</emphasis></p>
+          <p>Tables in this Companion that present available strengths are developed using the geometric conditions indicated and applicable limits states from the 2016 AISC <emphasis>Specification for Structural Steel Buildings</emphasis> (ANSI/AISC 360-16). Given the nature of the tables, and the possible governing limit state for each table value, linear interpolation between tabulated values may or may not provide correct strengths.</p>
+          <p>Tables are arranged with LRFD and ASD designs presented side-by-side, for consistency with the AISC <emphasis>Manual.</emphasis> Design with ASD and LRFD are based on the same nominal strength for each element so that the only differences between the approaches are the set of load combinations from ASCE/SEI 7-16 used for design, and whether the resistance factor for LRFD or the safety factor for ASD is used.</p>
+          <p>By the AISC Committee on Manuals,</p>
+          <informal-table role="code">
+            <tgroup cols="1">
+              <colspec colname="col1" colnum="1"/>
+              <tbody/>
+            </tgroup>
+          </informal-table>
+          <p>The committee gratefully acknowledges the contributions made to this document by the AISC Committee on Specifications and the following individuals: W. Scott Goodrich, Heath Mitchell, William N. Scott, Marc L. Sorenson and Sriramulu Vinnakota.</p>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>CONVENTIONS</title>
+            </titlegroup>
+            <body>
+              <p>The following conventions are used throughout these examples:</p>
+              <ol type="custom">
+                <li>
+                  <p>1. The 2016 AISC <emphasis>Specification for Structural Steel Buildings</emphasis> is referred to as the AISC <emphasis>Specification</emphasis> and the 15th Edition AISC <emphasis>Steel Construction Manual,</emphasis> is referred to as the AISC <emphasis>Manual.</emphasis></p>
+                </li>
+                <li>
+                  <p>2. The source of equations or tabulated values taken from the AISC <emphasis>Specification</emphasis> or AISC <emphasis>Manual</emphasis> is noted along the right-hand edge
+                   of the page.</p>
+                </li>
+                <li>
+                  <p>3. Values are presented to three significant figures throughout this Companion.</p>
+                </li>
+              </ol>
+            </body>
+          </level-2>
+        </body>
+      </section>
+      <section disp-level="1">
+        <body/>
+      </section>
+    </frontmatter>
+    <body>
+      <level-1 id="AISC90220W2019V1.0_Vo1_Ch01" role="chapter" disp-level="1">
+        <body>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-A. Available Strength in Axial Compression—Composite Filled Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <p>Available strengths in axial compression are given for filled rectangular HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) and 4-ksi normal weight concrete. The tabulated values are given for the effective length with respect to the <emphasis>y</emphasis>-axis <emphasis>(Lcy).</emphasis> However, the effective length with respect to the <emphasis>x</emphasis>-axis <emphasis>(Lcx)</emphasis> must also be investigated. To determine the available strength in axial compression, the table should be entered at the larger of <emphasis>L<sub>cy</sub></emphasis> and <emphasis>Lcy eq,</emphasis> where</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq1.jpg" alt="Equation"/>
+              <p>Values of the ratio <emphasis>r<sub>mx</sub>/r<sub>my</sub></emphasis> and other properties useful in the design of composite HSS compression members are listed at the bottom of <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A">Table 4-A</xref>. The values <emphasis>r<sub>mx</sub></emphasis> and <emphasis>r<sub>my</sub></emphasis> are the radii of gyration for the composite cross section. The ratio <emphasis>r<sub>mx</sub></emphasis>/<emphasis>r<sub>my</sub></emphasis> is determined as</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq2.jpg" alt="Equation"/>
+              <p>For compact composite sections, the values of φ<emphasis>M<sub>n</sub></emphasis> and <emphasis>M<sub>n</sub></emphasis>/Ω are calculated using the nominal flexural strength equations for Point B of the interaction diagram in AISC <emphasis>Manual</emphasis> Table 6-4. For noncompact composite sections, the values of φ<emphasis>M<sub>n</sub></emphasis> and <emphasis>M<sub>n</sub></emphasis>/Ω are calculated using the closed formed equations presented in the AISC <emphasis>Specification</emphasis> Commentary Figure C-I3.7.</p>
+              <p>The available strengths tabulated in <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A">Table 4-A</xref> are given for the indicated shape with the associated concrete fill. AISC <emphasis>Specification</emphasis> Section I2.2b stipulates that the available compressive strength of a filled composite member need not be less than that specified for the bare steel member, as required by AISC <emphasis>Specification</emphasis> Chapter E. In this table, available strengths controlled by the bare steel acting alone are identified. Additionally, there is no longitudinal reinforcement provided because there is no requirement for minimum reinforcement in the AISC <emphasis>Specification.</emphasis> The use of filled shapes without longitudinal reinforcement is a common industry practice.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-B. Available Strength in Axial Compression—Composite Filled Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-B">Table 4-B</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A">Table 4-A</xref>, except it provides the available strength for filled rectangular HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) and 5-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-C. Available Strength in Axial Compression—Composite Filled Square HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-C">Table 4-C</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A">Table 4-A</xref>, except it provides the available strength for filled square HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) and 4-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-D. Available Strength in Axial Compression—Composite Filled Square HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-D">Table 4-D</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A">Table 4-A</xref>, except it provides the available strength for filled square HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) and 5-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-E. Available Strength in Axial Compression—Composite Filled Round HSS</title>
+            </titlegroup>
+            <body>
+              <p>Available strengths in axial compression are given for filled round HSS with <emphasis>F<sub>y</sub></emphasis> = 46 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) 4-ksi normal weight concrete. To determine the available strength in axial compression, the table should be entered at the largest effective length, <emphasis>L<sub>c</sub></emphasis>. Other properties useful in the design of compression members are listed at the bottom of <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-E">Table 4-E</xref>.</p>
+              <p>The values of φ<emphasis>M<sub>n</sub></emphasis> and <emphasis>M<sub>n</sub></emphasis>/Ω were calculated using the nominal flexural strength equations for Point B of the interaction diagram in AISC <emphasis>Manual</emphasis> Table 6-5.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-F. Available Strength in Axial Compression—Composite Filled Round HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-F">Table 4-F</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-E">Table 4-E</xref>, except it provides the available strength for filled round HSS with <emphasis>F<sub>y</sub></emphasis> = 46 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C) and 5-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-G. Available Strength in Axial Compression—Composite Filled Pipe</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-G">Table 4-G</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-E">Table 4-E</xref>, except it provides the available strength for filled pipe with <emphasis>F<sub>y</sub></emphasis> = 35 ksi and <emphasis>F<sub>u</sub></emphasis> = 60 ksi (ASTM A53) and 4-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 4-H. Available Strength in Axial Compression—Composite Filled Pipe</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-H">Table 4-H</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-E">Table 4-E</xref>, except it provides the available strength for filled pipe with <emphasis>F<sub>y</sub></emphasis> = 35 ksi and <emphasis>F<sub>u</sub></emphasis> = 60 ksi (ASTM A53) and 5-ksi normal weight concrete.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-A. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—W-Shapes</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-A">Table 6-A</xref> is the same as AISC <emphasis>Manual</emphasis> Table 6-2, except it provides the available strength for <emphasis>F<sub>y</sub></emphasis> = 65 ksi and <emphasis>F<sub>u</sub></emphasis> = 80 ksi (ASTM A913 Grade 65). Discussion on the use of this table can be found in Part 6 of the AISC <emphasis>Manual</emphasis>.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-B. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—W-Shapes</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-B">Table 6-B</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-A">Table 6-A</xref>, except it provides the available strength for <emphasis>F<sub>y</sub></emphasis> = 70 ksi and <emphasis>F<sub>u</sub></emphasis> = 90 ksi (ASTM A913 Grade 70).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-C. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <p>The available strengths of rectangular HSS are given in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref> for <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 65 ksi (ASTM A1085 Grade A). These tables may be used to design members with only compression, tension, flexure and shear forces or may be used to design members subject to combined effects. All the information presented here in the following is presented in Parts 3, 4 and 5 of the AISC <emphasis>Manual</emphasis>, but has been grouped here for ease of use.</p>
+              <p>
+                <emphasis>HSS Subject to Flexure</emphasis>
+              </p>
+              <p>The available flexural strengths of rectangular HSS bent about their major (X-X) and minor (Y-Y) principal axis are given in the lower portion of <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>.</p>
+              <p>The available strength for bending about the major and minor axes is a single value based on the limit states of yielding or flange local buckling. The limit state of lateral-torsional buckling is not included and must be checked for bending in the major axis. Lateral-torsional buckling does not apply to bending of rectangular HSS about their minor axis.</p>
+              <p>
+                <emphasis>HSS Subject to Shear</emphasis>
+              </p>
+              <p>The available shear strengths of rectangular HSS for both the major (X-X) and minor (Y-Y) principal axis are given in the lower portion of <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>.</p>
+              <p>
+                <emphasis>HSS Subject to Compression</emphasis>
+              </p>
+              <p>The available strengths in axial compression are tabulated for the effective length with respect to the minor axis, L<sub>cy</sub>. However, the effective length with respect to the major axis, <emphasis>L<sub>cx</sub>,</emphasis> must also be investigated. To determine the available strength in axial compression the table should be entered at the larger of <emphasis>L<sub>cy</sub></emphasis> and <emphasis>L<sub>cy eq</sub>,</emphasis> where</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq4-1.jpg" alt="Equation"/>
+              <p>Values for the ratio <emphasis>r<sub>x</sub></emphasis>/<emphasis>r<sub>y</sub></emphasis> and other properties useful in the design of rectangular HSS compression members are listed at the bottom of <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>.</p>
+              <p>
+                <emphasis>HSS Subject to Tension</emphasis>
+              </p>
+              <p>The available tensile strengths of rectangular HSS are given in the lower portion of <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref> for the limit states of tensile yielding and tensile rupture. Strengths given for the limit state of tensile rupture are based on the assumption that <emphasis>A<sub>e</sub></emphasis> = 0.75A<sub>g</sub>.</p>
+              <p>
+                <emphasis>HSS Subject to Combined Forces</emphasis>
+              </p>
+              <p>AISC <emphasis>Specification</emphasis> Equation H1-1a or Equation H1-1b governs the design of HSS subject to combined axial force and flexure. The values of the available strength in tension, compression or flexure obtained from <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref> may be used to check interaction through these equations or the equations given in AISC <emphasis>Specification</emphasis> Section H1.3.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-D. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-D">Table 6-D</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>, except it provides the available strength for rectangular HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F</emphasis><sub>u</sub> = 62 ksi (ASTM A500 Grade C).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-E. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Square HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-E">Table 6-E</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>, except it provides the available strength for square HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 65 ksi (ASTM A1085 Grade A).</p>
+              <p>The limit state of lateral-torsional buckling does not apply for a square HSS bending in either the major or minor axis.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-F. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Square HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-F">Table 6-F</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-E">Table 6-E</xref>, except it provides the available strength for square HSS with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-G. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Round HSS</title>
+            </titlegroup>
+            <body>
+              <p>The available strengths of round HSS are given in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-G">Table 6-G</xref> for <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 65 ksi (ASTM A1085 Grade A). This table is similar to <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C">Table 6-C</xref>, except the available flexural strength is determined from AISC <emphasis>Specification</emphasis> Section F8 and the available strength in axial compression is determined by entering the top of the table with the effective length, <emphasis>L<sub>c</sub></emphasis>.</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-H. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Round HSS</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-H">Table 6-H</xref> is the same as <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-G">Table 6-G</xref>, except it provides the available strength for square HSS with <emphasis>F<sub>y</sub></emphasis> = 46 ksi and <emphasis>F<sub>u</sub></emphasis> = 62 ksi (ASTM A500 Grade C).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-I. Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Pipe</title>
+            </titlegroup>
+            <body>
+              <p><xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-I">Table 6-I</xref> is similar to <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-G">Table 6-G</xref>, except it provides the available strengths for pipes with <emphasis>F<sub>y</sub></emphasis> = 35 ksi and <emphasis>F<sub>u</sub></emphasis> = 60 ksi (ASTM A53 Grade B).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 6-J. Combined Flexure and Axial Force—W-Shapes</title>
+            </titlegroup>
+            <body>
+              <p>W-shapes with <emphasis>F<sub>y</sub></emphasis> = 50 ksi and <emphasis>F<sub>u</sub></emphasis> = 65 ksi (ASTM A992) and subject to combined axial force (tension or compression) and flexure may be checked for compliance with the provisions of AISC <emphasis>Specification</emphasis> Sections H1.1 and H1.2 using values listed in <xref rid="AISC90220W2019V1.0_Vo1_Tbl1">Table 1</xref> and the appropriate interaction equations provided in the following sections.</p>
+              <p>Values <emphasis>p, b<sub>x</sub>, b<sub>y</sub>, t<sub>y</sub></emphasis> and <emphasis>t</emphasis><sub><emphasis>r</emphasis></sub> presented in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> are defined in <xref rid="AISC90220W2019V1.0_Vo1_Tbl1">Table 1</xref>. Values of <emphasis>p, b</emphasis><sub><emphasis>x</emphasis></sub> and <emphasis>b</emphasis><sub><emphasis>y</emphasis></sub> already account for section compactness and can be used directly. Given that the limit state of lateral-torsional buckling does not apply to W-shapes bent about their minor axis, values of <emphasis>b</emphasis><sub><emphasis>y</emphasis></sub> are independent of unbraced length and <emphasis>C<sub>b</sub></emphasis>. Values of <emphasis>b<sub>x</sub></emphasis> equally apply to combined flexure and compression, as well as combined flexure and tension. Smaller values of variable <emphasis>p</emphasis> for a given <emphasis>L</emphasis><sub><emphasis>c</emphasis></sub> and smaller values of <emphasis>b</emphasis><sub><emphasis>x</emphasis></sub> for a given <emphasis>L</emphasis><sub><emphasis>b</emphasis></sub> indicate higher strength for the type of load in question. For example, a section with a smaller <emphasis>p</emphasis> at a certain <emphasis>L</emphasis><sub><emphasis>c</emphasis></sub> is more effective in carrying axial compression than another section with a larger value of <emphasis>p</emphasis> at the same <emphasis>L<sub>c</sub></emphasis>. Similarly, a section with a smaller <emphasis>b</emphasis><sub><emphasis>x</emphasis></sub> is more effective for flexure at a given <emphasis>L</emphasis><sub><emphasis>b</emphasis></sub> than another section with a larger <emphasis>b</emphasis><sub><emphasis>x</emphasis></sub> for the same <emphasis>L<sub>b</sub></emphasis>. This information may be used to select more efficient shapes when relatively large amounts of axial load or bending are present.</p>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <p>The tabulated values of <emphasis>b<sub>x</sub></emphasis> assume that <emphasis>C<sub>b</sub></emphasis> = 1.0. These values may be modified in accordance with AISC <emphasis>Specification</emphasis> Sections F1 and H1.2. The following procedure may be used to account for <emphasis>C<sub>b</sub></emphasis> &gt; 1.0.</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq8.jpg" alt="Equation"/>
+              <p>
+                <emphasis>Combined Flexure and Compression</emphasis>
+              </p>
+              <p>Equations H1-1a and H1-1b of the AISC <emphasis>Specification</emphasis> may be written as follows using the coefficients listed in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> and defined in <xref rid="AISC90220W2019V1.0_Vo1_Tbl1">Table 1</xref>.</p>
+              <p>When <emphasis>pP<sub>r</sub></emphasis> ≥ 0.2:</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq9.jpg" alt="Equation"/>
+              <p>When <emphasis>pP<sub>r</sub></emphasis> &lt; 0.2:</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq10.jpg" alt="Equation"/>
+              <p>The designer may check acceptability of a given shape using the appropriate interaction Equation 9 or 10. See Aminmansour (2000) for more information on this method, including an alternative approach for selection of a trial shape.</p>
+              <p>
+                <emphasis>Combined Flexure and Tension</emphasis>
+              </p>
+              <p>Equations H1-1a and H1-1b of the AISC <emphasis>Specification</emphasis> may be written as follows using the coefficients listed in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> and defined in <xref rid="AISC90220W2019V1.0_Vo1_Tbl1">Table 1</xref>.</p>
+              <p>When <emphasis>pP<sub>r</sub></emphasis> ≥ 0.2:</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq11.jpg" alt="Equation"/>
+              <p>When <emphasis>pP<sub>r</sub></emphasis> &lt; 0.2:</p>
+              <image src="Images/AISC90220W2019P1_Ch02_Eq12.jpg" alt="Equation"/>
+              <p>The larger value of <emphasis>t<sub>y</sub></emphasis> and <emphasis>t<sub>r</sub></emphasis> should be used in the above equations.</p>
+              <p>The designer may check acceptability of a given shape using the approximate interaction Equation 11 or 12 along with variables <emphasis>t<sub>r</sub>, t<sub>y</sub>, b<sub>x</sub></emphasis> and <emphasis>b<sub>y</sub></emphasis>. See Aminmansour (2006) for more information on this method.</p>
+              <p>It is noted that the values for <emphasis>t<sub>r</sub></emphasis> listed in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> are based on the assumption that <emphasis>A<sub>e</sub></emphasis> = 0.75<emphasis>A<sub>g</sub></emphasis>. See Part 5 of the AISC <emphasis>Manual</emphasis> for more information on this assumption. When <emphasis>A<sub>e</sub></emphasis> &gt; 0.75<emphasis>A<sub>g</sub></emphasis>, the tabulated values for <emphasis>t<sub>r</sub></emphasis> are conservative. When <emphasis>A<sub>e</sub></emphasis> &lt; 0.75<emphasis>A<sub>g</sub></emphasis>, <emphasis>t<sub>r</sub></emphasis> must be calculated based upon the actual value of <emphasis>A<sub>e</sub></emphasis>.</p>
+              <p>Values of <emphasis>b<sub>x min</sub></emphasis> are listed in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> at <emphasis>L<sub>b</sub></emphasis> = 0. See Aminmansour (2009) for more information on this method. Values for <emphasis>p, b<sub>x</sub>, b<sub>y</sub>, t<sub>y</sub></emphasis> and <emphasis>t<sub>r</sub></emphasis> presented in <xref rid="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J">Table 6-J</xref> have been multiplied by 10<sup>3</sup>. Thus, when used in the appropriate interaction equation they must be multiplied by 10<sup>−3</sup> (0.001).</p>
+            </body>
+          </level-2>
+          <level-2 role="legis-section">
+            <titlegroup>
+              <title>Table 9-A. Plastic Section Modulus for Coped W-Shapes</title>
+            </titlegroup>
+            <body>
+              <p>Values are given for the major axis gross and net plastic section modulus (<emphasis>Z<sub>x</sub></emphasis> and <emphasis>Z<sub>net</sub></emphasis> respectfully) for coped W-shapes, as illustrated in the table header.</p>
+            </body>
+          </level-2>
+        </body>
+      </level-1>
+      <level-1 id="AISC90220W2019V1.0_Vo1_Ch02" role="chapter" disp-level="1">
+        <body>
+          <p>Aminmansour, A. (2000), “A New Approach for Design of Steel Beam-Columns,” <emphasis>Engineering Journal,</emphasis> AISC, Vol. 37, No. 2, pp. 41-72.</p>
+          <p>Aminmansour, A. (2006), “New Method of Design for Combined Tension and Bending,” <emphasis>Engineering Journal,</emphasis></p>
+          <p>AISC, Vol. 43, No. 4, pp. 247-256. Aminmansour, A. (2009), “Optimum Flexural Design of Steel Members Utilizing Moment Gradient and C<sub>b</sub>,” <emphasis>Engineering Journal,</emphasis> AISC, Vol. 46, No. 1, pp. 47-55.</p>
+        </body>
+      </level-1>
+      <level-1 id="AISC90220W2019V1.0_Vo1_Ch03" role="chapter" disp-level="1">
+        <body>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-A_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 4-A Available Strength in Axial Compression, kips Filled Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-B_Sec1" role="section" disp-level="4">
+            <titlegroup>
+              <title>Table 4-B Available Strength in Axial Compression, kips Filled Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-C_Sec1" role="paragraph" disp-level="4">
+            <titlegroup>
+              <title>Table 4-C Available Strength in Axial Compression, kips Filled Square HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-D_Sec1" role="table-section" disp-level="4">
+            <titlegroup>
+              <title>Table 4-D Available Strength in Axial Compression, kips Filled Square HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-E_Sec1" role="paragraph" disp-level="4">
+            <titlegroup>
+              <title>Table 4-E Available Strength in Axial Compression, kips—Filled Round HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-F_Sec1" role="section" disp-level="4">
+            <titlegroup>
+              <title>Table 4-F Available Strength in Axial Compression, kips—Filled Round HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-G_Sec1" role="paragraph" disp-level="4">
+            <titlegroup>
+              <title>Table 4-G Available Strength in Axial Compression, kips—Filled Pipe</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch03_Tbl4-H_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 4-H Available Strength in Axial Compression, kips—Filled Pipe</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+        </body>
+      </level-1>
+      <level-1 id="AISC90220W2019V1.0_Vo1_Ch04" role="chapter" disp-level="1">
+        <body>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-A_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 6-A Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces W-Shapes</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-B_Sec1" role="section" disp-level="4">
+            <titlegroup>
+              <title>Table 6-B Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—W-Shapes</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-C_Sec1" role="paragraph" disp-level="4">
+            <titlegroup>
+              <title>Table 6-C Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-D_Sec1" role="section" disp-level="1">
+            <titlegroup>
+              <title>Table 6-D Available Strength for Members Subject to Axial, Shear, Flexural and Combined—Forces Rectangular HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-E_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 6-E Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Square HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-F_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 6-F Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces Square HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-G_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 6-G Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-H_Sec1" role="table_section" disp-level="4">
+            <titlegroup>
+              <title>Table 6-H Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces—Round HSS</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-I_Sec1" role="paragraph" disp-level="4">
+            <titlegroup>
+              <title>Table 6-I Available Strength for Members Subject to Axial, Shear, Flexural and Combined Forces Pipe</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch04_Tbl6-J_Sec1" role="table_section" disp-level="4">
+            <titlegroup>
+              <title>Table 6-J Combined Flexure and Axial Force—W-Shapes</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+            </body>
+          </level-2>
+        </body>
+      </level-1>
+      <level-1 id="AISC90220W2019V1.0_Vo1_Ch05" role="chapter" disp-level="1">
+        <body>
+          <level-2 id="AISC90220W2019V1.0_Vo1_Ch05_Tbl9-A_Sec1" role="section" disp-level="2">
+            <titlegroup>
+              <title>Table 9-A Plastic Section Modulus for Coped W-Shapes</title>
+            </titlegroup>
+            <body>
+              <informal-table role="code">
+                <tgroup cols="1">
+                  <colspec colname="col1" colnum="1"/>
+                  <tbody/>
+                </tgroup>
+              </informal-table>
+              <p></p>
+            </body>
+          </level-2>
+        </body>
+      </level-1>
+    </body>
+  </volume>
+</publication>

@@ -1,0 +1,93 @@
+{
+  "job_id": "537ee522-9a91-4a68-9d22-7d106c39cfc7",
+  "timestamp": "2026-05-25T06:10:38.115332",
+  "input_file": "icc_fa63b9ad_ICC12102023P1.xml",
+  "model": "GPT-5 Mini",
+  "tokens": {
+    "input": 24349,
+    "output": 21967,
+    "total": 46316,
+    "api_calls": 4,
+    "avg_tokens_per_call": 11579.0
+  },
+  "costs": {
+    "total_usd": 0.0449,
+    "cost_per_api_call": 0.011225,
+    "pricing": {
+      "input_per_1m": 0.4,
+      "output_per_1m": 1.6
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 2129,
+      "elements_with_id": 244,
+      "unique_tags": 27,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "link": 1,
+        "body": 1,
+        "section": 197,
+        "p": 426,
+        "span": 753,
+        "img": 1,
+        "br": 71,
+        "a": 229,
+        "h1": 179,
+        "h2": 9,
+        "figure": 1,
+        "table": 1,
+        "thead": 1,
+        "tr": 11,
+        "th": 2,
+        "tbody": 1,
+        "td": 20,
+        "nav": 1,
+        "ol": 21,
+        "li": 88,
+        "header": 9,
+        "div": 99,
+        "sup": 2,
+        "sub": 2
+      }
+    },
+    "normalizer": {
+      "total_nodes": 2062,
+      "structural_nodes": 732,
+      "inline_nodes": 1030,
+      "metadata_nodes": 189,
+      "list_nodes": 21,
+      "table_nodes": 1,
+      "image_nodes": 1,
+      "nodes_with_title_info": 189,
+      "max_nesting_level": 13
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 192,
+      "transformed_ids": 184
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 2129,
+    "processing_time_seconds": 0
+  }
+}

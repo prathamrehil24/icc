@@ -1,0 +1,20 @@
+{
+  "cache_key": "078134ac53b3aac59410a2284a4df88f7e9e8e34fc1c50d6a9a2638b0556ef40",
+  "original_file": "/app/uploads/icc_4931f311_IAEISG2020P1.xml",
+  "file_name": "icc_4931f311_IAEISG2020P1.xml",
+  "cached_at": "2026-06-09T09:39:26.908604",
+  "source_metadata": {
+    "title": "2020 Soares Grounding"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 10,
+    "total_input_tokens": 67982,
+    "total_output_tokens": 52896,
+    "total_tokens_used": 120878,
+    "total_cost": 0.1118,
+    "total_flagged_for_review": 331,
+    "average_tokens_per_call": 12087
+  },
+  "cache_version": "1.0"
+}

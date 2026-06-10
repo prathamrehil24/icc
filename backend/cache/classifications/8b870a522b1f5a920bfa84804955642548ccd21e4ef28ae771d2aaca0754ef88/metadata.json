@@ -1,0 +1,20 @@
+{
+  "cache_key": "8b870a522b1f5a920bfa84804955642548ccd21e4ef28ae771d2aaca0754ef88",
+  "original_file": "uploads/icc_1e309b31_CAEC2022P3.xml",
+  "file_name": "icc_1e309b31_CAEC2022P3.xml",
+  "cached_at": "2026-05-20T15:30:17.838570",
+  "source_metadata": {
+    "title": "2022 California Energy Code"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 3,
+    "total_input_tokens": 18606,
+    "total_output_tokens": 18758,
+    "total_tokens_used": 37364,
+    "total_cost": 0.0375,
+    "total_flagged_for_review": 15,
+    "average_tokens_per_call": 12454
+  },
+  "cache_version": "1.0"
+}

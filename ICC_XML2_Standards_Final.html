@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ICC XML 2.0 — Coding Standards Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --purple: #bc8cff;
+    --code-bg: #161b22;
+    --sidebar-w: 280px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  nav#sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    padding: 0 0 40px;
+    z-index: 100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .nav-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 10;
+  }
+
+  .nav-header .logo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .nav-header h1 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .nav-version {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  nav#sidebar ul { list-style: none; padding: 12px 0; }
+
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 20px 4px;
+  }
+
+  nav#sidebar a {
+    display: block;
+    padding: 5px 20px 5px 28px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12.5px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  nav#sidebar a:hover,
+  nav#sidebar a.active {
+    color: var(--accent);
+    background: rgba(88,166,255,0.07);
+    border-left-color: var(--accent);
+  }
+
+  /* MAIN */
+  main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 900px;
+    padding: 48px 56px 100px;
+  }
+
+  /* HEADER BANNER */
+  .doc-header {
+    background: linear-gradient(135deg, #1a2744 0%, #0d1117 60%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(88,166,255,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .doc-header .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(88,166,255,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(88,166,255,0.3);
+    border-radius: 4px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+
+  .doc-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .doc-header p {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    max-width: 600px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .doc-meta-item {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .doc-meta-item span { color: var(--text-muted); }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 52px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 24px 0 10px;
+  }
+
+  .section h3::before {
+    content: '▸ ';
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .section p { color: var(--text-muted); margin-bottom: 12px; font-size: 13.5px; }
+
+  /* RULE BLOCKS */
+  .rule {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .rule-icon {
+    font-size: 14px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .rule-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .rule-text strong { color: var(--text); }
+  .rule-text code {
+    font-family: 'IBM Plex Mono', monospace;
+    background: rgba(88,166,255,0.1);
+    color: var(--accent);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+
+  .rule.must { border-left: 3px solid var(--accent2); }
+  .rule.warn { border-left: 3px solid var(--warn); }
+  .rule.never { border-left: 3px solid var(--danger); }
+  .rule.note { border-left: 3px solid var(--purple); }
+
+  /* CODE BLOCKS */
+  .code-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 750px) { .code-pair { grid-template-columns: 1fr; } }
+
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .code-block-header {
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .code-block-header.xml1 { color: var(--danger); background: rgba(248,81,73,0.07); }
+  .code-block-header.xml2 { color: var(--accent2); background: rgba(63,185,80,0.07); }
+  .code-block-header.example { color: var(--accent); background: rgba(88,166,255,0.07); }
+
+  .code-block pre {
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #cdd9e5;
+    white-space: pre;
+  }
+
+  .code-block pre .tag { color: #7ec8e3; }
+  .code-block pre .attr { color: #cba6f7; }
+  .code-block pre .val { color: #a6e3a1; }
+  .code-block pre .com { color: #6e7681; font-style: italic; }
+  .code-block pre .txt { color: #cdd9e5; }
+
+  /* COMPARISON TABLE */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 12.5px;
+  }
+
+  .cmp-table th {
+    padding: 8px 14px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cmp-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(48,54,61,0.6);
+    vertical-align: top;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .cmp-table td:first-child { color: var(--text); font-weight: 600; }
+
+  .cmp-table td code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    background: rgba(88,166,255,0.08);
+    color: var(--accent);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .cmp-table td .old {
+    color: var(--danger);
+    background: rgba(248,81,73,0.08);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+  }
+
+  .cmp-table td .new {
+    color: var(--accent2);
+    background: rgba(63,185,80,0.08);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+  }
+
+  .cmp-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-left: 6px;
+  }
+
+  .badge-required { background: rgba(63,185,80,0.15); color: var(--accent2); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-optional { background: rgba(88,166,255,0.12); color: var(--accent); border: 1px solid rgba(88,166,255,0.25); }
+  .badge-never { background: rgba(248,81,73,0.12); color: var(--danger); border: 1px solid rgba(248,81,73,0.25); }
+  .badge-new { background: rgba(188,140,255,0.12); color: var(--purple); border: 1px solid rgba(188,140,255,0.25); }
+
+  /* LEVEL INDICATOR */
+  .changed-levels {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0 16px;
+    flex-wrap: wrap;
+  }
+
+  .changed-level-item {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    border: 1px solid;
+  }
+
+  .cl0 { background: rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); color: #58a6ff; }
+  .cl1 { background: rgba(248,81,73,0.1); border-color: rgba(248,81,73,0.3); color: #f85149; }
+  .cl2 { background: rgba(210,90,228,0.12); border-color: rgba(210,90,228,0.3); color: #e879f9; }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(210,153,34,0.08);
+    border: 1px solid rgba(210,153,34,0.3);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #e3b341;
+    line-height: 1.6;
+  }
+
+  .callout strong { color: #f0c040; }
+
+  /* DIVIDER */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* ANCHOR HIGHLIGHT */
+  :target { scroll-margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<nav id="sidebar">
+  <div class="nav-header">
+    <div class="logo">ICC Publishing</div>
+    <h1>XML 2.0 Standards Reference</h1>
+    <div class="nav-version">BC01.03 · Updated April 2026</div>
+  </div>
+  <ul>
+    <li class="nav-group-label">Foundations</li>
+    <li><a href="#s1">01 · Document Overview</a></li>
+    <li><a href="#s2">02 · Validation</a></li>
+    <li><a href="#s3">03 · Publication &amp; Volume IDs</a></li>
+    <li><a href="#s4">04 · Metadata</a></li>
+
+    <li class="nav-group-label">Structure</li>
+    <li><a href="#s5">05 · Frontmatter</a></li>
+    <li><a href="#s6">06 · Document Levels</a></li>
+    <li><a href="#s7">07 · Titlegroup</a></li>
+
+    <li class="nav-group-label">Content</li>
+    <li><a href="#s8">08 · Tables</a></li>
+    <li><a href="#s9">09 · Figures &amp; Images</a></li>
+    <li><a href="#s10">10 · Equations</a></li>
+    <li><a href="#s11">11 · Lists</a></li>
+    <li><a href="#s12">12 · Inline Elements</a></li>
+    <li><a href="#s13">13 · Cross-References &amp; Links</a></li>
+
+    <li class="nav-group-label">Tracking &amp; Commentary</li>
+    <li><a href="#s14">14 · Change Tracking</a></li>
+    <li><a href="#s15a">15a · User Notes</a></li>
+    <li><a href="#s15">15 · Commentary Elements</a></li>
+    <li><a href="#s16">16 · Relocated Content</a></li>
+
+    <li class="nav-group-label">Backmatter</li>
+    <li><a href="#s17">17 · Index</a></li>
+    <li><a href="#s18">18 · Editorial Changes</a></li>
+    <li><a href="#s19">19 · Definitions</a></li>
+    <li><a href="#s19b">19b · Edge Cases</a></li>
+
+    <li class="nav-group-label">Reference</li>
+    <li><a href="#s20">20 · Gen 1 → Gen 2 Master Map</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="tag">ICC Internal Standard</div>
+    <h1>XML 2.0 Coding Standards<br>Reference Guide</h1>
+    <p>Comprehensive requirements for converting and authoring XML 2.0 files for ICC's DCP/Evolve publishing pipeline. Based on ICC guideline BC01.03 and validated against Schema 2.0 / icc-schema.xsd.</p>
+    <div class="doc-meta">
+      <div class="doc-meta-item">Schema Version: <span>1.29.04</span></div>
+      <div class="doc-meta-item">Schematron: <span>BC01.00.07</span></div>
+      <div class="doc-meta-item">Namespace: <span>iccsafe.org/book/schema/1.0</span></div>
+      <div class="doc-meta-item">Output Target: <span>DCP/Evolve</span></div>
+    </div>
+  </div>
+
+
+  <!-- S1: OVERVIEW -->
+  <div class="section" id="s1">
+    <div class="section-label">01 · Foundations</div>
+    <h2>Document Overview</h2>
+    <p>XML 2.0 is ICC's second-generation schema for structured code publications. It replaces the XHTML/ePub-based XML 1.0 format with a purpose-built semantic publishing schema validated via XSD and Schematron. All files must validate against both before upload to Content Hub.</p>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All XML 2.0 files <strong>must validate</strong> against both the Schema (<code>icc-schema.xsd</code>) and Schematron referenced in the <code>&lt;publication&gt;</code> element before delivery.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Schema and Schematron version numbers in the file <strong>must match</strong> the most recent versions in Content Hub at time of upload. A mismatch will cause upload failure.</div></div>
+    <div class="rule note"><div class="rule-icon">📌</div><div class="rule-text">The Back Conversion project uses a <strong>simplified Schematron prefixed "BC"</strong> (e.g. <code>schematron-version="BC01.00.07"</code>). All conversion deliveries use BC-prefixed schematron.</div></div>
+  </div>
+
+
+  <!-- S2: VALIDATION -->
+  <div class="section" id="s2">
+    <div class="section-label">02 · Foundations</div>
+    <h2>Validation — Schema &amp; Schematron</h2>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="com">&lt;?xml version="1.0" encoding="us-ascii"?&gt;</span>
+<span class="tag">&lt;!DOCTYPE iccxml SYSTEM "iccxml.dtd"&gt;</span>
+<span class="tag">&lt;iccxml</span> <span class="attr">xmlns</span>=<span class="val">"http://www.w3.org/1999/xhtml"</span>
+  <span class="attr">xmlns:epub</span>=<span class="val">"http://www.idpf.org/2007/ops"</span>
+  <span class="attr">xmlns:m</span>=<span class="val">"http://www.w3.org/1998/Math/MathML"</span><span class="tag">&gt;</span>
+<span class="com">&lt;!-- DTD-based validation only --&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;publication</span>
+  <span class="attr">xmlns</span>=<span class="val">"https://schema.iccsafe.org/book/schema/1.0"</span>
+  <span class="attr">xmlns:xsi</span>=<span class="val">"...XMLSchema-instance"</span>
+  <span class="attr">xmlns:m</span>=<span class="val">"http://www.w3.org/1998/Math/MathML"</span>
+  <span class="attr">schema-version</span>=<span class="val">"1.29.04"</span>
+  <span class="attr">schematron-version</span>=<span class="val">"BC01.00.07"</span>
+  <span class="attr">xsi:schemaLocation</span>=<span class="val">"...icc-schema.xsd"</span><span class="tag">&gt;</span>
+<span class="com">&lt;!-- XSD + Schematron validation --&gt;</span></pre>
+      </div>
+    </div>
+
+    <table class="cmp-table">
+      <tr><th>Attribute</th><th>Requirement</th></tr>
+      <tr><td><code>schema-version</code></td><td>Must match Content Hub current version at time of upload</td></tr>
+      <tr><td><code>schematron-version</code></td><td>Must use BC-prefixed value (e.g. <code>BC01.00.07</code>) for back conversion</td></tr>
+      <tr><td><code>xmlns</code></td><td>Must be <code>https://schema.iccsafe.org/book/schema/1.0</code></td></tr>
+      <tr><td><code>xmlns:m</code></td><td>MathML namespace — include only if source already contains MathML (which must then be replaced by image file per equation rules; if no image exists, contact ICC)</td></tr>
+    </table>
+  </div>
+
+
+  <!-- S3: IDs -->
+  <div class="section" id="s3">
+    <div class="section-label">03 · Foundations</div>
+    <h2>Publication &amp; Volume ID Nomenclature</h2>
+
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text"><strong>Never use P1, P2 (printing numbers)</strong> in any XML 2.0 ID. These were Gen 1 conventions. All IDs use version notation: <code>V1.0</code>, <code>V2.0</code> etc.</div></div>
+
+    <h3>Publication ID Format</h3>
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header example">Format</div>
+      <pre><span class="com">id="[ABBREV][YEAR]V[VERSION]"</span>
+<span class="com">Examples:</span>
+<span class="tag">IMC2021V1.0</span>    <span class="com">→ International Mechanical Code 2021, Version 1.0</span>
+<span class="tag">IBC2024V2.0</span>    <span class="com">→ International Building Code 2024, Version 2.0</span>
+<span class="tag">IPC2018V5.0</span>    <span class="com">→ International Plumbing Code 2018, Version 5.0</span></pre>
+    </div>
+
+    <h3>Volume ID Format</h3>
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header example">Format</div>
+      <pre><span class="com">id="[PUB-ID]_Vo[N]"</span>
+<span class="com">Examples:</span>
+<span class="tag">IMC2021V1.0_Vo1</span>    <span class="com">→ Volume 1</span>
+<span class="tag">IBC2024V1.0_Vo2</span>    <span class="com">→ Volume 2</span></pre>
+    </div>
+
+    <h3>Element ID Pattern</h3>
+    <div class="code-block">
+      <div class="code-block-header example">Format</div>
+      <pre><span class="com">id="[PUB-ID]_Vo[N]_[Section]_[SubElement]"</span>
+<span class="com">Examples:</span>
+IBC2024V2.0_Vo1_Ch08_Sec808.1.1
+IBC2024V2.0_Vo1_Ch23_Sec2308.8.1.1_Tbl2308.8.1.1opn1cpn
+IRC2024V1.1_Pt03_Ch03_SecR301.2_Com_FigR301.2_1</pre>
+    </div>
+    <div class="rule note"><div class="rule-icon">📌</div><div class="rule-text"><code>id</code> attribute values will be refreshed on load to Content Hub. <code>rid</code> attribute values will <strong>NOT</strong> be refreshed — they must always use the correct XML 2.0 Publication ID value.</div></div>
+  </div>
+
+
+  <!-- S4: METADATA -->
+  <div class="section" id="s4">
+    <div class="section-label">04 · Foundations</div>
+    <h2>Metadata <badge class="badge badge-required">All Required</badge></h2>
+
+    <div class="code-block" style="margin-bottom:16px">
+      <div class="code-block-header xml2">✅ XML 2.0 — Full Metadata Block</div>
+      <pre><span class="tag">&lt;metadata&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"schematron-ruleset"</span><span class="tag">&gt;</span>I-Code<span class="tag">&lt;/meta&gt;</span>   <span class="com">&lt;!-- MUST BE FIRST --&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"title"</span><span class="tag">&gt;</span>2021 International Mechanical Code<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"edition"</span><span class="tag">&gt;</span>2021 Edition<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"parent-document"</span><span class="tag">&gt;</span>IMC2021V1.0<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"publication-id"</span><span class="tag">&gt;</span>IMC2021V1.0<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"publication-abbrev"</span><span class="tag">&gt;</span>IMC<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"year"</span><span class="tag">&gt;</span>2021<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"version"</span><span class="tag">&gt;</span>Version 1.0<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"output-type"</span><span class="tag">&gt;</span>DCP/Evolve<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"origin"</span><span class="tag">&gt;</span>[VENDOR NAME]<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"date-origin"</span><span class="tag">&gt;</span>2025-08-17<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"modified-by"</span><span class="tag">&gt;</span>ICC<span class="tag">&lt;/meta&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="val">"date-updated"</span><span class="tag">&gt;</span>2025-09-17<span class="tag">&lt;/meta&gt;</span>
+<span class="tag">&lt;/metadata&gt;</span></pre>
+    </div>
+
+    <table class="cmp-table">
+      <tr><th>Meta Tag</th><th>Value Rule</th><th>Status</th></tr>
+      <tr><td><code>schematron-ruleset</code></td><td>I-Code / Custom State / Custom Local / Commentary / Standards / Resource. <strong>Must be first meta tag.</strong></td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>parent-document</code></td><td>Format: <code>[ABBREV][YEAR]V1.0</code> — always the base V1.0 publication</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>publication-id</code></td><td>Format: <code>[ABBREV][YEAR][VERSION]</code> — the current file's version</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>title</code></td><td>Derived from source XML 1.0. Do not take from external sources.</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>edition</code></td><td>Derived from source XML 1.0</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>year</code></td><td>Derived from source XML 1.0</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>origin</code></td><td>[VENDOR NAME]</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>publication-abbrev</code></td><td>Publication abbreviation (e.g. IMC, IBC)</td><td><span class="badge badge-required">Required</span></td></tr>
+      <tr><td><code>date-origin</code></td><td>Date the XML was composed</td><td><span class="badge badge-required">Required</span></td></tr>
+    </table>
+
+    <h3>Volume Titlegroup — Source Rule</h3>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">The <code>&lt;title&gt;</code> value inside <code>&lt;titlegroup&gt;</code> after <code>&lt;metadata&gt;</code> must be derived <strong>from the source XML 1.0 only</strong>. Never take it from the back conversion Excel file, a Jira ticket, or any other external source.</div></div>
+  </div>
+
+
+  <!-- S5: FRONTMATTER -->
+  <div class="section" id="s5">
+    <div class="section-label">05 · Structure</div>
+    <h2>Frontmatter</h2>
+
+    <h3>Copyright Page — ISBN</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><code>&lt;isbn&gt;</code> is a child of <code>&lt;copyright-page&gt;</code>. The <code>role</code> attribute is restricted to: <code>"loose-leaf"</code>, <code>"pdf-download"</code>, <code>"soft-cover"</code>. There can be more than one ISBN per publication.</div></div>
+
+    <h3>Copyright Page — Legal Notice</h3>
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"rights_statement_ICC"</span><span class="tag">&gt;</span>
+  ALL RIGHTS RESERVED...
+<span class="tag">&lt;/p&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;legalnotice&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attr">role</span>=<span class="val">"rights-icc"</span><span class="tag">&gt;</span>
+    ALL RIGHTS RESERVED...
+  <span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/legalnotice&gt;</span></pre>
+      </div>
+    </div>
+
+    <h3>Table of Contents</h3>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">TOC markup is <strong>NOT needed</strong> in XML 2.0. It will be <strong>auto-generated</strong> by applications. Do not convert Gen 1 TOC markup.</div></div>
+
+    <h3>Frontmatter Sections (<code>&lt;section&gt;</code>)</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Use <code>disp-level="1"</code> when section title is in ALL CAPS. Use <code>disp-level="2"</code> when title is in Title Case. <strong>Do not change the case of title text.</strong></div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><code>&lt;body&gt;</code> element is required after <code>&lt;titlegroup&gt;</code> inside every <code>&lt;section&gt;</code>.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">If a <code>&lt;section&gt;</code> has no label, number, or title and no nested <code>&lt;section&gt;</code> children, <strong>unwrap it</strong> and merge content into the preceding section.</div></div>
+  </div>
+
+
+  <!-- S6: LEVELS -->
+  <div class="section" id="s6">
+    <div class="section-label">06 · Structure</div>
+    <h2>Document Levels — Main Body Structure</h2>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0 — Class-based Sections</div>
+        <pre><span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"chapter"</span> <span class="attr">epub:type</span>=<span class="val">"chapter"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;header&gt;</span>
+    <span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="val">"chapter"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"label"</span><span class="tag">&gt;</span>CHAPTER<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"chapter_number"</span><span class="tag">&gt;</span>8<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;/header&gt;</span>
+
+  <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"level1"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="val">"level1"</span><span class="tag">&gt;</span>808.1<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"level2"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="val">"level2"</span><span class="tag">&gt;</span>808.1.1<span class="tag">&lt;/h1&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0 — Semantic Levels</div>
+        <pre><span class="tag">&lt;level-1</span> <span class="attr">role</span>=<span class="val">"chapter"</span>
+         <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;label&gt;</span>Chapter<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;number&gt;</span>8<span class="tag">&lt;/number&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Chapter Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;level-2</span> <span class="attr">role</span>=<span class="val">"legis-section"</span>
+             <span class="attr">id</span>=<span class="val">"...Ch08_Sec808"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;level-3</span> <span class="attr">id</span>=<span class="val">"...Sec808.1"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;level-4</span> <span class="attr">id</span>=<span class="val">"...Sec808.1.1"</span><span class="tag">&gt;</span></pre>
+      </div>
+    </div>
+
+    <table class="cmp-table">
+      <tr><th>Level</th><th>Role Attribute</th><th>Rule</th></tr>
+      <tr><td><code>&lt;level-1&gt;</code></td><td><code>role="chapter"</code> or <code>role="part"</code></td><td>Top-level body divisions</td></tr>
+      <tr><td><code>&lt;level-2&gt;</code></td><td><code>role="legis-section"</code></td><td>First section level — role required. <strong>Can be on any level</strong> (level-2 to level-5) depending on source structure.</td></tr>
+      <tr><td><code>&lt;level-3&gt;</code> to <code>&lt;level-5&gt;</code></td><td>No role</td><td>Subsection levels — do not repeat role</td></tr>
+      <tr><td><code>&lt;appendix&gt;</code></td><td>—</td><td>Use <code>&lt;appendix&gt;</code> element, not a level with role="appendix"</td></tr>
+    </table>
+
+    <div class="rule note"><div class="rule-icon">📌</div><div class="rule-text">Levels may also carry <code>tocautoadd="yes"</code> (to force inclusion in auto-generated TOC) and <code>indexnum="Ch 1"</code> (index numbering) attributes where applicable.</div></div>
+
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">XML 2.0 levels increment sequentially as they appear in the source — they are <strong>not bound to Gen 1 level numbers</strong>. Improperly nested Gen 1 content (e.g. h1→h2→h1→h2) converts to sequential level-1→level-2→level-3→level-4.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">The "Part I / Part II" structure in Chapter 1 of I-Codes is <strong>no longer supported</strong>. Drop Part as a structural level. Chapter-Part-Section maps to level-1→level-2→level-3.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">Levels with an empty or missing <code>&lt;title&gt;</code> should be <strong>unwrapped</strong>. Content is merged into the parent level. Subsequent levels renumber accordingly.</div></div>
+  </div>
+
+
+  <!-- S7: TITLEGROUP -->
+  <div class="section" id="s7">
+    <div class="section-label">07 · Structure</div>
+    <h2>Titlegroup</h2>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Every structural element with a title uses <code>&lt;titlegroup&gt;</code> containing <code>&lt;label&gt;</code>, <code>&lt;number&gt;</code>, and/or <code>&lt;title&gt;</code> as children.</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">Do <strong>not</strong> change the casing of any <code>&lt;title&gt;</code>, <code>&lt;label&gt;</code>, or <code>&lt;number&gt;</code> content. Follow source exactly.</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text"><code>&lt;br&gt;</code> tags must <strong>not</strong> be used inside <code>&lt;title&gt;</code>.</div></div>
+
+    <div class="code-block">
+      <div class="code-block-header example">XML 2.0 — Titlegroup Patterns</div>
+      <pre><span class="com">&lt;!-- Chapter --&gt;</span>
+<span class="tag">&lt;titlegroup&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Chapter<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;number&gt;</span>5<span class="tag">&lt;/number&gt;</span>
+  <span class="tag">&lt;committee-desig&gt;</span>[CE]<span class="tag">&lt;/committee-desig&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Existing Buildings<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/titlegroup&gt;</span>
+
+<span class="com">&lt;!-- Section (legis-section level) --&gt;</span>
+<span class="tag">&lt;titlegroup&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Section<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;number&gt;</span>C505<span class="tag">&lt;/number&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Change of Occupancy or Use<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/titlegroup&gt;</span>
+
+<span class="com">&lt;!-- Correlated content (dual-numbered) --&gt;</span>
+<span class="tag">&lt;titlegroup&gt;</span>
+  <span class="tag">&lt;label&gt;</span>TABLE<span class="tag">&lt;/label&gt;</span>
+  <span class="tag">&lt;number&gt;</span>412.3.6<span class="tag">&lt;/number&gt;</span>
+  <span class="tag">&lt;correlated&gt;</span>[F] TABLE 412.3.6<span class="tag">&lt;/correlated&gt;</span>
+<span class="tag">&lt;/titlegroup&gt;</span></pre>
+    </div>
+  </div>
+
+
+  <!-- S8: TABLES -->
+  <div class="section" id="s8">
+    <div class="section-label">08 · Content</div>
+    <h2>Tables</h2>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If a table has a number → use <code>&lt;table&gt;</code>. If no number → use <code>&lt;informal-table&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All <code>&lt;table&gt;</code> elements must have <code>role="code"</code>. <code>&lt;informal-table&gt;</code> MAY have it.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">The <code>&lt;label&gt;</code> and <code>&lt;title&gt;</code> text for all tables follows source. <strong>Do not change casing for any reason (BC01.03).</strong> It is acceptable to insert content when instructed (e.g. creating "TABLE"), but if the source says "Table", keep it as "Table".</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><strong>Table align priority:</strong> If source entry has a CSS <code>class="center/left/right"</code>, convert it to an <code>align</code> attribute — <em>unless</em> the entry already has an explicit <code>align</code> attribute, in which case use that and ignore the class.</div></div>
+
+    <h3>&lt;table&gt; Marked as &lt;figure&gt; in XML 1.0</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">When a Gen 1 <code>&lt;figure&gt;</code> element contains table content (identified by a table number/title in figcaption), it must be converted to a <code>&lt;table&gt;</code> element in Gen 2. The id component also changes — replace the figure prefix with <code>_Tbl</code>.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0 — Table inside Figure</div>
+        <pre><span class="tag">&lt;figure</span> <span class="attr">id</span>=<span class="val">"IBCComm2021_Ch18_CommFig1803.5.3"</span>
+        <span class="attr">class</span>=<span class="val">"figure"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"table_number"</span><span class="tag">&gt;</span>TABLE 1808.8.2<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"table_title"</span><span class="tag">&gt;</span>MIN CONCRETE COVER<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/figcaption&gt;</span>
+  <span class="tag">&lt;table</span> <span class="attr">class</span>=<span class="val">"code"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/table&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0 — Corrected to Table</div>
+        <pre><span class="tag">&lt;table</span> <span class="attr">rules</span>=<span class="val">"all"</span> <span class="attr">frame</span>=<span class="val">"box"</span> <span class="attr">role</span>=<span class="val">"code"</span>
+       <span class="attr">id</span>=<span class="val">"IBC2021V2.0_Ch18_Sec1803.5.3_Com_<b>Tbl</b>1803.5.3"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;label&gt;</span>TABLE<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;number&gt;</span>1808.8.2<span class="tag">&lt;/number&gt;</span>
+    <span class="tag">&lt;title&gt;</span>MINIMUM CONCRETE COVER<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;tgroup</span> <span class="attr">cols</span>=<span class="val">"3"</span><span class="tag">&gt;</span>...<span class="tag">&lt;/tgroup&gt;</span>
+<span class="tag">&lt;/table&gt;</span>
+<span class="com">&lt;!-- id changes from CommFig → Com_Tbl --&gt;</span></pre>
+      </div>
+    </div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If source has <code>style</code> attributes on an entry (shading), persist them to the result.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0 — HTML Tables</div>
+        <pre><span class="tag">&lt;table</span> <span class="attr">class</span>=<span class="val">"code"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;th&gt;</span>Header<span class="tag">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;&lt;td</span> <span class="attr">class</span>=<span class="val">"center"</span><span class="tag">&gt;</span>Data<span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0 — CALS Tables</div>
+        <pre><span class="tag">&lt;table</span> <span class="attr">role</span>=<span class="val">"code"</span> <span class="attr">frame</span>=<span class="val">"all"</span>
+       <span class="attr">id</span>=<span class="val">"IBC2024V2.0_..._Tbl308.5"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;label&gt;</span>TABLE<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;number&gt;</span>308.5<span class="tag">&lt;/number&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Table Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;tgroup</span> <span class="attr">cols</span>=<span class="val">"3"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;colspec</span> <span class="attr">colname</span>=<span class="val">"col1"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;thead&gt;&lt;row&gt;</span>
+      <span class="tag">&lt;entry</span> <span class="attr">align</span>=<span class="val">"left"</span> <span class="attr">valign</span>=<span class="val">"middle"</span><span class="tag">&gt;</span>Hdr<span class="tag">&lt;/entry&gt;</span>
+    <span class="tag">&lt;/row&gt;&lt;/thead&gt;</span>
+    <span class="tag">&lt;tbody&gt;&lt;row&gt;</span>
+      <span class="tag">&lt;entry</span> <span class="attr">align</span>=<span class="val">"center"</span> <span class="attr">valign</span>=<span class="val">"middle"</span><span class="tag">&gt;</span>Data<span class="tag">&lt;/entry&gt;</span>
+    <span class="tag">&lt;/row&gt;&lt;/tbody&gt;</span>
+  <span class="tag">&lt;/tgroup&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- S9: FIGURES -->
+  <div class="section" id="s9">
+    <div class="section-label">09 · Content</div>
+    <h2>Figures &amp; Images</h2>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If a figure has a number → use <code>&lt;figure&gt;</code>. If no number and no elements that won't fit in <code>&lt;informal-figure&gt;</code> → use <code>&lt;informal-figure&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><strong>Figure with notes but no number/title:</strong> Create a titlegroup with label of FIGURE and number from the closest containing numbered level. If there are multiple such figures in the same level, append position in parentheses — e.g. <code>&lt;number&gt;123.4.5(3)&lt;/number&gt;</code> for the third figure.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">The <code>&lt;label&gt;</code> and <code>&lt;title&gt;</code> text for all figures follows source. <strong>Do not change casing for any reason (BC01.03).</strong> It is acceptable to insert content when instructed (e.g. creating "FIGURE"), but if the source says "Figure", keep it as "Figure".</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All images must be in a folder called <strong>Images/</strong>. Only images referenced in the XML should appear in that folder.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Image filename must match the figure <code>id</code> value + appropriate extension (e.g. <code>.jpg</code>, <code>.svg</code>, <code>.png</code>).</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">Do <strong>not</strong> adjust image files in Photoshop or Illustrator. Use source image files as-is.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;figure</span> <span class="attr">class</span>=<span class="val">"figure"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;figcaption&gt;</span>
+    <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"figure_number"</span><span class="tag">&gt;</span>
+      FIGURE R301.2(1)
+    <span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/figcaption&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"Images/FigR301.jpg"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;figure</span> <span class="attr">id</span>=<span class="val">"IRC2024V1.1_..._FigR301.2_1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;label&gt;</span>FIGURE<span class="tag">&lt;/label&gt;</span>
+    <span class="tag">&lt;number&gt;</span>R301.2(1)<span class="tag">&lt;/number&gt;</span>
+    <span class="tag">&lt;title&gt;</span>WEATHERING MAP<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;mediaobject&gt;</span>
+    <span class="tag">&lt;img</span>
+      <span class="attr">mime-type</span>=<span class="val">"image/svg+xml"</span>
+      <span class="attr">src</span>=<span class="val">"Images/IRC2024V1.1_..._FigR301.svg"</span>
+      <span class="attr">rendition</span>=<span class="val">"parent-image"</span>
+      <span class="attr">alt</span>=<span class="val">"FIGURE R301.2(1)"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;/mediaobject&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></pre>
+      </div>
+    </div>
+
+    <h3>Image Attributes</h3>
+    <table class="cmp-table">
+      <tr><th>Attribute</th><th>Value</th></tr>
+      <tr><td><code>mime-type</code></td><td><code>image/jpg</code> · <code>image/png</code> · <code>image/svg+xml</code></td></tr>
+      <tr><td><code>rendition</code></td><td><code>"parent-image"</code></td></tr>
+      <tr><td><code>src</code></td><td>Must match exact filename in Images/ folder</td></tr>
+      <tr><td><code>alt</code></td><td>Descriptive alt text</td></tr>
+    </table>
+  </div>
+
+
+  <!-- S10: EQUATIONS -->
+  <div class="section" id="s10">
+    <div class="section-label">10 · Content</div>
+    <h2>Equations</h2>
+
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text"><strong>Never convert equations to MathML.</strong> Always use the source equation image file (.jpg, .png) in <code>&lt;mediaobject&gt;</code>.</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text"><strong>If MathML and an image file are both present in the source</strong> → use the image file. MathML is discarded.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text"><strong>If only MathML exists in source (no image file)</strong> → contact ICC. Do not convert MathML. Same applies if neither MathML nor image file exists.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">There are three equation types: <code>&lt;equation&gt;</code> (has number/label), <code>&lt;informal-equation&gt;</code> (no number/label, block), and <code>&lt;inline-equation&gt;</code> (no titlegroup/where-list, appears within running text or tables).</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">The <code>&lt;label&gt;</code> text for all equations follows source. <strong>Do not change casing for any reason.</strong> (BC01.03). It is acceptable to insert content when instructed (e.g. creating "Equation"), but if source says "Equation", keep it as "Equation" — not "EQUATION".</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If an equation has no <code>&lt;label&gt;</code> or <code>&lt;number&gt;</code>, use the nearest ancestor level's number to create one. If not available, convert to <code>&lt;informal-equation&gt;</code> and drop the <code>id</code>.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ Formal Equation (with Where-List)</div>
+        <pre><span class="tag">&lt;equation</span> <span class="attr">id</span>=<span class="val">"IPC2024V1.0_..._Eq14-1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;label&gt;</span>Equation<span class="tag">&lt;/label&gt;</span>  <span class="com">&lt;!-- follow source casing --&gt;</span>
+  <span class="tag">&lt;number&gt;</span>14-1<span class="tag">&lt;/number&gt;</span>
+  <span class="tag">&lt;mediaobject-group&gt;</span>
+    <span class="tag">&lt;mediaobject&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"Images/..._Eq14-1.jpg"</span>
+           <span class="attr">rendition</span>=<span class="val">"parent-image"</span> <span class="attr">alt</span>=<span class="val">"Eq 14-1"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/mediaobject&gt;</span>
+  <span class="tag">&lt;/mediaobject-group&gt;</span>
+  <span class="tag">&lt;where-list&gt;</span>
+    <span class="tag">&lt;var-def&gt;&lt;p&gt;</span>where:<span class="tag">&lt;/p&gt;&lt;/var-def&gt;</span>  <span class="com">&lt;!-- required --&gt;</span>
+    <span class="tag">&lt;var-entries&gt;</span>
+      <span class="tag">&lt;var-entry&gt;</span>
+        <span class="tag">&lt;varname&gt;&lt;emphasis&gt;</span>R<span class="tag">&lt;/emphasis&gt;</span> = <span class="tag">&lt;/varname&gt;</span>
+        <span class="tag">&lt;vardesc&gt;&lt;p&gt;</span>Rainfall intensity in inches per hour<span class="tag">&lt;/p&gt;&lt;/vardesc&gt;</span>
+      <span class="tag">&lt;/var-entry&gt;</span>
+    <span class="tag">&lt;/var-entries&gt;</span>
+  <span class="tag">&lt;/where-list&gt;</span>
+<span class="tag">&lt;/equation&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ Informal &amp; Inline Equations</div>
+        <pre><span class="com">&lt;!-- Informal: no number/label, block --&gt;</span>
+<span class="tag">&lt;informal-equation&gt;</span>
+  <span class="com">&lt;!-- no &lt;titlegroup&gt; --&gt;</span>
+  <span class="tag">&lt;mediaobject-group&gt;</span>
+    <span class="tag">&lt;mediaobject&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"Images/..._Eq.jpg"</span>
+           <span class="attr">rendition</span>=<span class="val">"parent-image"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/mediaobject&gt;</span>
+  <span class="tag">&lt;/mediaobject-group&gt;</span>
+  <span class="com">&lt;!-- where-list optional --&gt;</span>
+<span class="tag">&lt;/informal-equation&gt;</span>
+
+<span class="com">&lt;!-- Inline: appears within running text/table --&gt;</span>
+<span class="tag">&lt;entry</span> <span class="attr">align</span>=<span class="val">"left"</span> <span class="attr">valign</span>=<span class="val">"middle"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;inline-equation&gt;</span>
+    <span class="com">&lt;!-- no titlegroup, no where-list --&gt;</span>
+    <span class="tag">&lt;mediaobject&gt;</span>
+      <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"Images/inline_eq.jpg"</span>
+           <span class="attr">rendition</span>=<span class="val">"parent-image"</span><span class="tag">/&gt;</span>
+    <span class="tag">&lt;/mediaobject&gt;</span>
+  <span class="tag">&lt;/inline-equation&gt;</span>
+<span class="tag">&lt;/entry&gt;</span></pre>
+      </div>
+    </div>
+
+    <h3>Stacked Equations</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><strong>Stacked equations</strong> are multiple formal equations under the same parent <code>&lt;equation&gt;</code>. They share the same <code>&lt;label&gt;</code> and <code>&lt;number&gt;</code> values. Use the source equation image file — do not convert to MathML.</div></div>
+
+    <h3>Missing Image Files</h3>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">If an image is missing from the source files, <strong>contact ICC</strong> so it can be located and sent. Do not create substitutes.</div></div>
+
+    <h3>Fractions in Running Text</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Fractions in running text are retained as text with <code>&lt;no-break&gt;</code> wrapper for new conversions. Titles in-flight/in-conversion use non-breaking space character (<code>&amp;#160;</code>).</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">Do <strong>not</strong> use <code>&lt;sup&gt;</code>/<code>&lt;sub&gt;</code> to represent fractions.</div></div>
+    <div class="code-block">
+      <div class="code-block-header example">Fraction Examples</div>
+      <pre><span class="com">&lt;!-- New conversion: use no-break --&gt;</span>
+<span class="tag">&lt;no-break&gt;</span>1 1/2<span class="tag">&lt;/no-break&gt;</span>
+
+<span class="com">&lt;!-- In-flight conversion: use non-breaking space --&gt;</span>
+1&amp;#160;1/2</pre>
+    </div>
+  </div>
+
+
+  <!-- S11: LISTS -->
+  <div class="section" id="s11">
+    <div class="section-label">11 · Content</div>
+    <h2>Lists</h2>
+
+    <h3>Ordered Lists</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All <code>&lt;ol&gt;</code> elements use <code>type="custom"</code>. Every <code>&lt;li&gt;</code> must begin with a <code>&lt;label&gt;</code> element carrying the explicit position value.</div></div>
+
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header example">Ordered List</div>
+      <pre><span class="tag">&lt;ol</span> <span class="attr">type</span>=<span class="val">"custom"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li&gt;&lt;label&gt;</span>1.<span class="tag">&lt;/label&gt;&lt;p&gt;</span>First item content.<span class="tag">&lt;/p&gt;&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;&lt;label&gt;</span>2.<span class="tag">&lt;/label&gt;&lt;p&gt;</span>Second item content.<span class="tag">&lt;/p&gt;&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;&lt;label&gt;</span>a.<span class="tag">&lt;/label&gt;&lt;p&gt;</span>Sub item.<span class="tag">&lt;/p&gt;&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span></pre>
+    </div>
+
+    <h3>Unordered Lists</h3>
+    <div class="rule note"><div class="rule-icon">📌</div><div class="rule-text">The <code>type</code> of a <code>&lt;ul&gt;</code> is determined by child content, not parent class. Gen 1 <code>class="no_mark"</code> is <strong>not converted</strong> — the type is derived from whether children have <code>&lt;span class="label"&gt;</code> or not.</div></div>
+    <table class="cmp-table">
+      <tr><th>Gen 1 Child Pattern</th><th>XML 2.0 Type</th></tr>
+      <tr><td><code class="old">&lt;span class="label"&gt;&#x2022;&lt;/span&gt;</code> present</td><td><code class="new">type="custom"</code> with <code>&lt;label&gt;&#x2022;&lt;/label&gt;</code></td></tr>
+      <tr><td><code class="old">&lt;span class="label"&gt;[X]&lt;/span&gt;</code> present</td><td><code class="new">type="custom"</code> with <code>&lt;label&gt;[X]&lt;/label&gt;</code></td></tr>
+      <tr><td>No span or no <code>class="label"</code> on descendant span</td><td><code class="new">type="none"</code></td></tr>
+      <tr><td>Default (no other condition)</td><td><code class="new">type="disc"</code> (default)</td></tr>
+    </table>
+
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">Lists appearing under <code>&lt;table-note&gt;</code>: do not create a separate <code>&lt;table-note&gt;</code> for the list. There should be only one <code>&lt;table-note&gt;</code> under <code>&lt;table-notes&gt;</code>.</div></div>
+  </div>
+
+
+  <!-- S12: INLINE -->
+  <div class="section" id="s12">
+    <div class="section-label">12 · Content</div>
+    <h2>Inline Elements</h2>
+
+    <table class="cmp-table">
+      <tr><th>Purpose</th><th>Gen 1 (XML 1.0)</th><th>Gen 2 (XML 2.0)</th></tr>
+      <tr><td>Italic / emphasis</td><td><span class="old">&lt;span class="italic"&gt;</span></td><td><span class="new">&lt;emphasis&gt;</span></td></tr>
+      <tr><td>Bold emphasis</td><td><span class="old">&lt;span class="bold"&gt;</span></td><td><span class="new">&lt;emphasis type="bold"&gt;</span></td></tr>
+      <tr><td>Keyterm / formal usage</td><td><span class="old">&lt;span class="formal_usage"&gt;</span></td><td><span class="new">&lt;phrase role="keyterm"&gt;</span></td></tr>
+      <tr><td>Committee designation</td><td><span class="old">&lt;span class="label"&gt;[BG]&lt;/span&gt;</span></td><td><span class="new">&lt;committee-desig&gt;[BG]&lt;/committee-desig&gt;</span></td></tr>
+      <tr><td>URL</td><td><span class="old">&lt;a href="http://..."&gt;</span></td><td><span class="new">&lt;url href="http://..."&gt;</span></td></tr>
+      <tr><td>Superscript</td><td><span class="old">&lt;sup&gt;</span></td><td><span class="new">&lt;sup&gt;</span> (retained)</td></tr>
+      <tr><td>Subscript</td><td><span class="old">&lt;sub&gt;</span></td><td><span class="new">&lt;sub&gt;</span> (retained)</td></tr>
+      <tr><td>No-break (fractions)</td><td>—</td><td><span class="new">&lt;no-break&gt;</span> <span class="badge badge-new">New</span></td></tr>
+      <tr><td>Footnote/Aside</td><td><span class="old">&lt;aside class="footnote" epub:type="footnote"&gt;&lt;p&gt;&lt;span class="footnote_number"&gt;*&lt;/span&gt;Text&lt;/p&gt;&lt;/aside&gt;</span></td><td><span class="new">&lt;aside&gt;*Text (p-wrapper and span dropped; acts as para-element)&lt;/aside&gt;</span></td></tr>
+    </table>
+  </div>
+
+
+  <!-- S13: XREFS -->
+  <div class="section" id="s13">
+    <div class="section-label">13 · Content</div>
+    <h2>Cross-References &amp; Linking</h2>
+
+    <h3>Internal Cross-References</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><code>&lt;xref&gt;</code> requires the <code>rid</code> attribute. The <code>rid</code> value <strong>must correspond exactly</strong> to an existing <code>id</code> within the same XML file.</div></div>
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"section_reference"</span>
+   <span class="attr">href</span>=<span class="val">"#IBC2024P1_Ch08_Sec808"</span><span class="tag">&gt;</span>
+  Section 808
+<span class="tag">&lt;/a&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;xref</span> <span class="attr">role</span>=<span class="val">"section-reference"</span>
+      <span class="attr">rid</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec808"</span><span class="tag">&gt;</span>
+  Section 808
+<span class="tag">&lt;/xref&gt;</span></pre>
+      </div>
+    </div>
+
+    <h3>Non-ICC Publication References <span class="badge badge-new">Different from ICC-publication-ref</span></h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Gen 1 <code>&lt;span class="non_iccpub"&gt;</code> converts to <code>&lt;publication-ref&gt;</code> (no attributes). This is a different element from <code>&lt;ICC-publication-ref&gt;</code>.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"non_iccpub"</span><span class="tag">&gt;</span>
+  UL Fire Resistance Directory
+<span class="tag">&lt;/span&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;publication-ref&gt;</span>
+  UL Fire Resistance Directory
+<span class="tag">&lt;/publication-ref&gt;</span>
+<span class="com">&lt;!-- No attributes --&gt;</span></pre>
+      </div>
+    </div>
+
+    <h3>URL &amp; Email Link Rules</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All ICCsafe.org domain links must be live and wrapped in <code>&lt;url href="..."&gt;...&lt;/url&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">ICC email addresses must be wrapped in <code>&lt;url href="mailto:..."&gt;...&lt;/url&gt;</code>.</div></div>
+
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header example">URL &amp; Email Examples</div>
+      <pre><span class="com">&lt;!-- Website link --&gt;</span>
+<span class="tag">&lt;url</span> <span class="attr">href</span>=<span class="val">"http://shop.iccsafe.org"</span><span class="tag">&gt;</span>shop.iccsafe.org<span class="tag">&lt;/url&gt;</span>
+
+<span class="com">&lt;!-- Email address --&gt;</span>
+<span class="tag">&lt;url</span> <span class="attr">href</span>=<span class="val">"mailto:adoptions@iccsafe.org"</span><span class="tag">&gt;</span>adoptions@iccsafe.org<span class="tag">&lt;/url&gt;</span></pre>
+    </div>
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"iccpub pubname"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"book_reference iccpub"</span>
+     <span class="attr">href</span>=<span class="val">"#IFC2024P1"</span><span class="tag">&gt;</span>
+    International Fire Code
+  <span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/span&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;ICC-publication-ref</span>
+  <span class="attr">publication-id</span>=<span class="val">"IFC2024V1.0"</span><span class="tag">&gt;</span>
+  International Fire Code
+<span class="tag">&lt;/ICC-publication-ref&gt;</span>
+
+<span class="com">&lt;!-- Linking to specific section --&gt;</span>
+<span class="tag">&lt;ICC-publication-ref</span>
+  <span class="attr">publication-id</span>=<span class="val">"IRC2024V1.0"</span>
+  <span class="attr">internal-id</span>=<span class="val">"IRC2024V1.0_Ch08_Sec808"</span><span class="tag">&gt;</span>
+  IRC Section 808
+<span class="tag">&lt;/ICC-publication-ref&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- S14: CHANGE TRACKING -->
+  <div class="section" id="s14">
+    <div class="section-label">14 · Tracking</div>
+    <h2>Change Tracking</h2>
+
+    <h3>Changed Level Values &amp; Rendering</h3>
+    <div class="changed-levels">
+      <div class="changed-level-item cl0">changed_level0 → Blue (I-Code / Standard change)</div>
+      <div class="changed-level-item cl1">changed_level1 → Red (Custom State change)</div>
+      <div class="changed-level-item cl2">changed_level2 → Fuchsia (Custom Local change)</div>
+    </div>
+
+    <h3>&lt;insert&gt; — Text Insertions</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Two attributes: <code>data-changed</code> (changed_level0/1/2) and <code>data-changed-in</code> (publication ID of the change). If either is missing in source, do not add it.</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">Adjacent <code>&lt;insert&gt;</code> elements must <strong>never be merged</strong> into one.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Gen 1 <code>class="changed_ICC"</code> → each non-whitespace text node descendant must be individually wrapped with <code>&lt;insert&gt;</code>.</div></div>
+
+    <h3>&lt;delete&gt; — Text Deletions</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">All five Gen 1 deletion marker classes convert to <code>&lt;delete role="deletion-marker"&gt;</code> wrapped in <code>&lt;p&gt;</code>, with <strong>both</strong> <code>data-changed</code> and <code>data-changed-in</code> attributes required:
+      <br/>• <code>class="deletion_marker"</code>
+      <br/>• <code>class="deletion_marker_paragraph"</code>
+      <br/>• <code>class="deletion_marker_nonICC"</code>
+      <br/>• <code>class="deletion_marker_nonICC_[state/city]"</code>
+      <br/>• <code>class="deletion_marker_nonICC_para"</code></div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Two attributes required on <code>&lt;delete&gt;</code> and <code>&lt;delete role="deletion-marker"&gt;</code>: <code>data-changed</code> (changed_level0/1/2) and <code>data-changed-in</code> (publication ID).</div></div>
+    <div class="rule note"><div class="rule-icon">📌</div><div class="rule-text"><code>data-changed-in</code> may only be used with <code>&lt;insert&gt;</code> and <code>&lt;block-insert&gt;</code> elements for inserted content. On deletion markers it indicates the publication in which the deletion occurred.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">For <strong>I-Code publications only</strong>: content marked as deleted (<code>&lt;del&gt;</code>, <code>class="deleted_ICC"</code>) must be <strong>removed entirely</strong> — not converted. For all other publication types, convert it.</div></div>
+
+    <h3>&lt;block-insert&gt; / &lt;block-delete&gt;</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">These block-level wrappers are used <strong>only</strong> with <code>&lt;equation&gt;</code>, <code>&lt;informal-equation&gt;</code>, <code>&lt;figure&gt;</code>, and <code>&lt;informal-figure&gt;</code> around their <code>&lt;mediaobject&gt;</code>.</div></div>
+
+    <div class="code-block">
+      <div class="code-block-header example">Block-level Change Tracking</div>
+      <pre><span class="tag">&lt;figure</span> <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch21_Sec2111.12_Fig2111.12"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>...<span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;block-delete</span> <span class="attr">data-changed</span>=<span class="val">"changed_level0"</span>
+                 <span class="attr">data-changed-in</span>=<span class="val">"IBC2024V1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;mediaobject-group&gt;</span>
+      <span class="tag">&lt;mediaobject&gt;&lt;img</span> <span class="attr">src</span>=<span class="val">"Images/Fig2111.12.svg"</span>
+        <span class="attr">mime-type</span>=<span class="val">"image/svg+xml"</span> <span class="attr">rendition</span>=<span class="val">"parent-image"</span><span class="tag">/&gt;</span>
+      <span class="tag">&lt;/mediaobject&gt;</span>
+    <span class="tag">&lt;/mediaobject-group&gt;</span>
+  <span class="tag">&lt;/block-delete&gt;</span>
+<span class="tag">&lt;/figure&gt;</span></pre>
+    </div>
+  </div>
+
+
+  <!-- S15a: USER NOTES -->
+  <div class="section" id="s15a">
+    <div class="section-label">Structure · Body</div>
+    <h2>User Notes <span class="badge badge-new">New in Gen 2</span></h2>
+    <p>User Notes appear at the beginning of a chapter or appendix. They use a specific structure in Gen 2 not present in Gen 1.</p>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><code>&lt;objectives&gt;</code> is the outer wrapper element containing <code>&lt;titlegroup&gt;</code> and <code>&lt;body&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Each User Notes subsection — "About this Chapter", "Code Development Reminder", "QR Code Use" — must be individually wrapped in its own <code>&lt;note&gt;</code> element, each with its own <code>&lt;titlegroup&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Chapter references inside User Notes text must use <code>&lt;xref rid="..."&gt;</code>.</div></div>
+
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header xml2">✅ XML 2.0 — User Notes Structure</div>
+      <pre><span class="tag">&lt;objectives&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;title&gt;</span>User notes:<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;note&gt;</span>
+      <span class="tag">&lt;titlegroup&gt;</span>
+        <span class="tag">&lt;title&gt;</span>About this chapter:<span class="tag">&lt;/title&gt;</span>
+      <span class="tag">&lt;/titlegroup&gt;</span>
+      <span class="tag">&lt;p&gt;&lt;emphasis&gt;&lt;xref</span> <span class="attr">rid</span>=<span class="val">"IBC2024V2.0_Vo1_Ch01"</span><span class="tag">&gt;</span>Chapter 1<span class="tag">&lt;/xref&gt;</span>
+        provides requirements...<span class="tag">&lt;/emphasis&gt;&lt;/p&gt;</span>
+    <span class="tag">&lt;/note&gt;</span>
+    <span class="tag">&lt;note&gt;</span>
+      <span class="tag">&lt;titlegroup&gt;</span>
+        <span class="tag">&lt;title&gt;</span>Code development reminder:<span class="tag">&lt;/title&gt;</span>
+      <span class="tag">&lt;/titlegroup&gt;</span>
+      <span class="tag">&lt;p&gt;&lt;emphasis&gt;</span>Code change proposals...<span class="tag">&lt;/emphasis&gt;&lt;/p&gt;</span>
+    <span class="tag">&lt;/note&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/objectives&gt;</span></pre>
+    </div>
+  </div>
+
+
+  <!-- S15: COMMENTARY -->
+
+  <div class="section" id="s15">
+    <div class="section-label">15 · Commentary</div>
+    <h2>Commentary Elements <span class="badge badge-new">New in Gen 2</span></h2>
+    <p>All Gen 1 commentary used <code>&lt;div class="commentary"&gt;</code>. Gen 2 introduces a full semantic commentary subsystem with five distinct elements depending on context.</p>
+
+    <table class="cmp-table">
+      <tr><th>Element</th><th>Use Case</th></tr>
+      <tr><td><code>&lt;commentary&gt;</code></td><td>Wraps commentary for a specific code section or definition. Child of the numbered level it comments on.</td></tr>
+      <tr><td><code>&lt;prefatory-commentary&gt;</code></td><td>Introductory commentary appearing at the start of a chapter, before <code>&lt;body&gt;</code>.</td></tr>
+      <tr><td><code>&lt;closing-commentary&gt;</code></td><td>Commentary appearing after all child numbered levels in a level (e.g. bibliography at end of chapter).</td></tr>
+      <tr><td><code>&lt;figure-commentary&gt;</code></td><td>Commentary wrapping a commentary-specific figure.</td></tr>
+      <tr><td><code>&lt;table-commentary&gt;</code></td><td>Commentary wrapping a commentary-specific table.</td></tr>
+    </table>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><strong>Commentary with definitions:</strong> Commentary for a <code>&lt;def-item&gt;</code> is placed immediately after the closing <code>&lt;/def&gt;</code> and before the ending <code>&lt;/def-item&gt;</code>. Commentary can also appear before, between, or after <code>&lt;def-item&gt;</code> elements when it covers a group of definitions.</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="val">"level2"</span>
+         <span class="attr">id</span>=<span class="val">"IBCComm2024P1_Ch17_Sec1702.1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>1702.1 General.<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Code content...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"commentary"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Commentary content...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/section&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;level-3</span> <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch17_Sec1702.1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;number&gt;</span>1702.1<span class="tag">&lt;/number&gt;</span>
+    <span class="tag">&lt;title&gt;</span>General.<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Code content...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+  <span class="tag">&lt;commentary</span>
+    <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch21_ComSec1702.1"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Commentary content...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/commentary&gt;</span>
+<span class="tag">&lt;/level-3&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- S16: RELOCATED -->
+  <div class="section" id="s16">
+    <div class="section-label">16 · Tracking</div>
+    <h2>Relocated Content</h2>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text"><code>&lt;relocated-to&gt;</code> and <code>&lt;relocated-from&gt;</code> work in pairs pointing to each other. Whenever one exists, the other is needed. <code>id</code> is required on <code>&lt;relocated-to&gt;</code>. <code>rid</code> is required on <code>&lt;relocated-from&gt;</code>. <code>&lt;relocated-from&gt;</code> has no <code>id</code>.</div></div>
+    <div class="rule never"><div class="rule-icon">🚫</div><div class="rule-text">Content is <strong>never created</strong> to force linking. If a pair is broken or missing in the source, follow the broken-ID rules (see below).</div></div>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="com">&lt;!-- Original location --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"relocated_to"</span>
+   <span class="attr">href</span>=<span class="val">"#IBC2024P1_Ch08_Sec806.6.1_Relocated_From"</span>
+   <span class="attr">id</span>=<span class="val">"IBC2024P1_Ch08_Sec806.6.1_Relocated_To"</span><span class="tag">&gt;</span>
+   Section before 806.5 relocated to 806.6.1
+<span class="tag">&lt;/a&gt;</span>
+
+<span class="com">&lt;!-- New location --&gt;</span>
+<span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="val">"new_location"</span>
+   <span class="attr">href</span>=<span class="val">"#...Relocated_To"</span><span class="tag">&gt;</span>
+   Section 806.6.1 relocated from before 806.5
+<span class="tag">&lt;/a&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="com">&lt;!-- At original location --&gt;</span>
+<span class="tag">&lt;relocated-to</span>
+  <span class="attr">rid</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec806.6.1"</span>
+  <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec806.5_original"</span><span class="tag">&gt;</span>
+  Section before 806.5 relocated to 806.6.1
+<span class="tag">&lt;/relocated-to&gt;</span>
+
+<span class="com">&lt;!-- At new location (inside level-x) --&gt;</span>
+<span class="tag">&lt;level-4</span> <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec806.6.1"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;relocated-from</span>
+    <span class="attr">rid</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec806.5_original"</span><span class="tag">&gt;</span>
+    Section 806.6.1 relocated from 806.5
+  <span class="tag">&lt;/relocated-from&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Broken/Missing IDs Rule:</strong> If a <code>relocated-to</code> has no linking info — assign <code>id="[pub-id]_relocated-to-[N]"</code> where N is 1-indexed count of all preceding relocated-to elements. Assign <code>rid="[pub-id]"</code>. Same pattern for <code>relocated-from</code> rid. Note: <code>section-number-type="relocated"</code> in Gen 1 does NOT generate relocated markup — ignore it.</div>
+  </div>
+
+
+  <!-- S17: INDEX -->
+  <div class="section" id="s17">
+    <div class="section-label">17 · Backmatter</div>
+    <h2>Index</h2>
+
+    <div class="code-block">
+      <div class="code-block-header xml2">✅ XML 2.0 — Index Structure</div>
+      <pre><span class="tag">&lt;index&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;&lt;title&gt;</span>INDEX<span class="tag">&lt;/title&gt;&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;index-entry&gt;</span>
+    <span class="tag">&lt;primaryie</span> <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Idx_PrimX"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;term&gt;</span>Primary Term<span class="tag">&lt;/term&gt;</span>
+      <span class="tag">&lt;nav-pointer-group&gt;</span>
+        <span class="tag">&lt;nav-pointer</span> <span class="attr">rid</span>=<span class="val">"IBC2024V2.0_Vo1_Ch08_Sec808"</span><span class="tag">&gt;</span>
+          808
+        <span class="tag">&lt;/nav-pointer&gt;</span>
+      <span class="tag">&lt;/nav-pointer-group&gt;</span>
+    <span class="tag">&lt;/primaryie&gt;</span>
+    <span class="tag">&lt;secondaryie&gt;</span>
+      <span class="tag">&lt;term&gt;</span>Secondary Term<span class="tag">&lt;/term&gt;</span>
+      <span class="com">&lt;!-- nav-pointer-group same rules --&gt;</span>
+    <span class="tag">&lt;/secondaryie&gt;</span>
+    <span class="tag">&lt;tertiaryie&gt;</span>
+      <span class="tag">&lt;term&gt;</span>Tertiary Term<span class="tag">&lt;/term&gt;</span>
+    <span class="tag">&lt;/tertiaryie&gt;</span>
+  <span class="tag">&lt;/index-entry&gt;</span>
+<span class="tag">&lt;/index&gt;</span></pre>
+    </div>
+
+    <table class="cmp-table">
+      <tr><th>Element</th><th>id</th><th>rid (in nav-pointer)</th></tr>
+      <tr><td><code>&lt;primaryie&gt;</code></td><td>Takes an id</td><td>From source XML 1.0. Omit if not in source.</td></tr>
+      <tr><td><code>&lt;secondaryie&gt;</code></td><td>No id</td><td>Same rules as primaryie nav-pointer</td></tr>
+      <tr><td><code>&lt;tertiaryie&gt;</code></td><td>No id</td><td>Same rules as primaryie nav-pointer</td></tr>
+    </table>
+  </div>
+
+
+  <!-- S18: EDITORIAL CHANGES -->
+  <div class="section" id="s18">
+    <div class="section-label">18 · Backmatter</div>
+    <h2>Editorial Changes / Errata</h2>
+
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Gen 1 <code>class="editorial_changes"</code> converts to <code>&lt;level-1 role="errata"&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Each individual content update entry is wrapped in its own <code>&lt;p&gt;</code>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">The <code>&lt;history&gt;</code> element is used in two contexts: (1) in errata/editorial changes to wrap the "complete update history" URL, and (2) in appendices to wrap adoption-related text such as "The provisions contained in this appendix are not mandatory unless specifically referenced in the adopting ordinance."</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">The "complete errata history" URL converts to <code>&lt;history&gt;&lt;url href="..."&gt;</code>.</div></div>
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">There should be only one content update per title by current expectation.</div></div>
+
+    <div class="code-block">
+      <div class="code-block-header xml2">✅ XML 2.0 — Errata Structure</div>
+      <pre><span class="tag">&lt;level-1</span> <span class="attr">role</span>=<span class="val">"errata"</span> <span class="attr">id</span>=<span class="val">"IWUIC2024V2.0_Vo1_ContentUpdates"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;titlegroup&gt;</span>
+    <span class="tag">&lt;title&gt;</span>EDITORIAL CHANGES – SECOND PRINTING<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/titlegroup&gt;</span>
+  <span class="tag">&lt;history&gt;</span>
+    For the complete update history, visit:
+    <span class="tag">&lt;url</span> <span class="attr">href</span>=<span class="val">"https://www.iccsafe.org/contentupdates/"</span><span class="tag">&gt;</span>
+      https://www.iccsafe.org/contentupdates/
+    <span class="tag">&lt;/url&gt;</span>
+  <span class="tag">&lt;/history&gt;</span>
+  <span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Page H-2, Section 104.2.2 line 3: now reads...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/level-1&gt;</span></pre>
+    </div>
+  </div>
+
+
+  <!-- S19: DEFINITIONS -->
+  <div class="section" id="s19">
+    <div class="section-label">19 · Content</div>
+    <h2>Definitions</h2>
+
+    <div class="code-pair">
+      <div class="code-block">
+        <div class="code-block-header xml1">❌ XML 1.0</div>
+        <pre><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"term_group"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="val">"main_term"</span>
+     <span class="attr">id</span>=<span class="val">"IBC2024P1_Ch02_Sec202_DefTERM"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"label"</span><span class="tag">&gt;</span>[BG]<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"term"</span><span class="tag">&gt;</span>TERM.<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"definition"</span><span class="tag">&gt;</span>
+      Definition text.
+    <span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-block-header xml2">✅ XML 2.0</div>
+        <pre><span class="tag">&lt;def-list&gt;</span>
+  <span class="tag">&lt;def-item</span>
+    <span class="attr">id</span>=<span class="val">"IBC2024V2.0_Vo1_Ch02_Sec202_DefTERM"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;committee-desig&gt;</span>[BG]<span class="tag">&lt;/committee-desig&gt;</span>
+    <span class="tag">&lt;term&gt;</span>TERM.<span class="tag">&lt;/term&gt;</span>
+    <span class="tag">&lt;def&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Definition text.<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/def&gt;</span>
+    <span class="com">&lt;!-- commentary goes here if present --&gt;</span>
+  <span class="tag">&lt;/def-item&gt;</span>
+<span class="tag">&lt;/def-list&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="rule warn"><div class="rule-icon">⚠️</div><div class="rule-text">If a converted <code>&lt;term/&gt;</code> element has no content, extract the term text from the source ID value and place it within the <code>&lt;def-item&gt;</code>.</div></div>
+  </div>
+
+
+  <!-- S19b: EDGE CASES -->
+  <div class="section" id="s19b">
+    <div class="section-label">Content · Edge Cases</div>
+    <h2>Empty, Deleted &amp; Buried Content</h2>
+    <p>Rules for handling edge cases where source content is missing, empty, or structurally misplaced.</p>
+
+    <h3>Buried Title/Number in &lt;emphasis&gt;</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">When a section has no <code>&lt;number&gt;</code>/<code>&lt;title&gt;</code> but the <code>&lt;body&gt;</code> starts with an <code>&lt;emphasis&gt;</code> element containing a number and title, extract them: place <code>&lt;number&gt;</code> (with any <code>&lt;xref&gt;</code>) and <code>&lt;title&gt;</code> into <code>&lt;titlegroup&gt;</code>. The number element may contain both label and number text to avoid breaking the xref.</div></div>
+
+    <h3>Sections Without Title Info</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">Sections without <code>&lt;label&gt;</code>/<code>&lt;number&gt;</code>/<code>&lt;title&gt;</code> that do not have an initial <code>&lt;emphasis&gt;</code> containing that info should be <strong>unwrapped</strong>. Their contents are merged into the preceding body element.</div></div>
+
+    <h3>&lt;ref&gt; Element with No Content</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If there is only one <code>&lt;ref&gt;</code> under <code>&lt;references&gt;</code> and it is empty → <strong>drop the entire <code>&lt;references&gt;</code> element</strong>.</div></div>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">If there are other populated <code>&lt;ref&gt;</code> elements alongside a fully deleted <code>&lt;ref&gt;</code>, use <code>&lt;delete role="deletion-marker"&gt;</code> individually on the text nodes of the deleted ref.</div></div>
+
+    <h3>Empty &lt;term/&gt; Element</h3>
+    <div class="rule must"><div class="rule-icon">✅</div><div class="rule-text">When a converted <code>&lt;term/&gt;</code> element has no content, extract the term text from the source ID value (e.g. <code>DefROOF_RECOVER</code> → "ROOF RECOVER") and place it inside the <code>&lt;term&gt;</code> element wrapped with <code>&lt;delete&gt;</code> if it was a deletion.</div></div>
+    <div class="code-block" style="margin-bottom:12px">
+      <div class="code-block-header example">Empty Term Fix</div>
+      <pre><span class="com">&lt;!-- WRONG: empty term --&gt;</span>
+<span class="tag">&lt;def-item</span> <span class="attr">id</span>=<span class="val">"...DefROOF_RECOVER"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;term/&gt;</span>
+  <span class="tag">&lt;def&gt;&lt;p&gt;&lt;delete .../&gt;&lt;/p&gt;&lt;/def&gt;</span>
+
+<span class="com">&lt;!-- CORRECT: term extracted from ID --&gt;</span>
+<span class="tag">&lt;def-item</span> <span class="attr">id</span>=<span class="val">"...DefROOF_RECOVER"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;term&gt;&lt;delete</span> <span class="attr">role</span>=<span class="val">"deletion-marker"</span> <span class="attr">revision-by</span>=<span class="val">"ICC"</span>
+    <span class="attr">data-changed-in</span>=<span class="val">"..."</span> <span class="attr">data-changed</span>=<span class="val">"changed_level0"</span><span class="tag">&gt;</span>
+    ROOF RECOVER
+  <span class="tag">&lt;/delete&gt;&lt;/term&gt;</span>
+  <span class="tag">&lt;def&gt;&lt;p/&gt;&lt;/def&gt;</span>
+<span class="tag">&lt;/def-item&gt;</span></pre>
+    </div>
+  </div>
+
+
+  <!-- S20: MASTER MAP -->
+
+  <div class="section" id="s20">
+    <div class="section-label">20 · Reference</div>
+    <h2>Gen 1 → Gen 2 Master Conversion Map</h2>
+
+    <table class="cmp-table">
+      <tr><th>Category</th><th>XML 1.0 (Gen 1)</th><th>XML 2.0 (Gen 2)</th></tr>
+      <tr><td>Root element</td><td><span class="old">&lt;iccxml&gt;</span></td><td><span class="new">&lt;publication&gt;</span></td></tr>
+      <tr><td>Validation</td><td><span class="old">DTD (iccxml.dtd)</span></td><td><span class="new">XSD + Schematron (icc-schema.xsd)</span></td></tr>
+      <tr><td>Namespace</td><td><span class="old">http://www.w3.org/1999/xhtml</span></td><td><span class="new">https://schema.iccsafe.org/book/schema/1.0</span></td></tr>
+      <tr><td>ePub namespace</td><td><span class="old">xmlns:epub present</span></td><td><span class="new">Not used</span></td></tr>
+      <tr><td>ID convention</td><td><span class="old">...P1, P2 (printing)</span></td><td><span class="new">...V1.0, V2.0 (version)</span></td></tr>
+      <tr><td>Metadata</td><td><span class="old">&lt;title&gt; in &lt;head&gt;</span></td><td><span class="new">&lt;metadata&gt; with typed &lt;meta name="..."&gt;</span></td></tr>
+      <tr><td>TOC</td><td><span class="old">&lt;nav class="table_of_contents"&gt;</span></td><td><span class="new">Auto-generated — no markup needed</span></td></tr>
+      <tr><td>Chapters/Sections</td><td><span class="old">&lt;section class="chapter"&gt;</span></td><td><span class="new">&lt;level-1 role="chapter"&gt;</span></td></tr>
+      <tr><td>Subsections</td><td><span class="old">&lt;section class="level2"&gt;</span></td><td><span class="new">&lt;level-2 role="legis-section"&gt; (and deeper levels)</span></td></tr>
+      <tr><td>Headings</td><td><span class="old">&lt;h1 class="level2"&gt;&lt;span class="section_number"&gt;</span></td><td><span class="new">&lt;titlegroup&gt;&lt;number&gt;&lt;title&gt;</span></td></tr>
+      <tr><td>Tables</td><td><span class="old">HTML &lt;table&gt;/&lt;tr&gt;/&lt;td&gt;</span></td><td><span class="new">CALS &lt;tgroup&gt;/&lt;row&gt;/&lt;entry&gt;</span></td></tr>
+      <tr><td>Figures</td><td><span class="old">&lt;figure&gt;&lt;figcaption&gt;</span></td><td><span class="new">&lt;figure&gt;&lt;titlegroup&gt;&lt;mediaobject&gt;</span></td></tr>
+      <tr><td>Images</td><td><span class="old">&lt;img src="" alt=""/&gt;</span></td><td><span class="new">&lt;mediaobject&gt;&lt;img mime-type="" rendition="parent-image"/&gt;</span></td></tr>
+      <tr><td>Italic</td><td><span class="old">&lt;span class="italic"&gt;</span></td><td><span class="new">&lt;emphasis&gt;</span></td></tr>
+      <tr><td>Bold</td><td><span class="old">&lt;span class="bold"&gt;</span></td><td><span class="new">&lt;emphasis type="bold"&gt;</span></td></tr>
+      <tr><td>Keyterm</td><td><span class="old">&lt;span class="formal_usage"&gt;</span></td><td><span class="new">&lt;phrase role="keyterm"&gt;</span></td></tr>
+      <tr><td>Committee desig</td><td><span class="old">&lt;span class="label"&gt;[BG]&lt;/span&gt;</span></td><td><span class="new">&lt;committee-desig&gt;[BG]&lt;/committee-desig&gt;</span></td></tr>
+      <tr><td>Cross-reference</td><td><span class="old">&lt;a href="#id"&gt;</span></td><td><span class="new">&lt;xref rid="id"&gt;</span></td></tr>
+      <tr><td>ICC pub reference</td><td><span class="old">&lt;span class="iccpub"&gt;</span></td><td><span class="new">&lt;ICC-publication-ref publication-id=""&gt;</span></td></tr>
+      <tr><td>Non-ICC pub reference</td><td><span class="old">&lt;span class="non_iccpub"&gt;</span></td><td><span class="new">&lt;publication-ref&gt; (no attributes)</span></td></tr>
+      <tr><td>Legal notice</td><td><span class="old">&lt;p class="rights_statement_ICC"&gt;</span></td><td><span class="new">&lt;legalnotice&gt;&lt;p role="rights-icc"&gt;</span></td></tr>
+      <tr><td>Footnote/aside</td><td><span class="old">&lt;aside class="footnote" epub:type="footnote"&gt;</span></td><td><span class="new">&lt;aside&gt;</span></td></tr>
+      <tr><td>Commentary</td><td><span class="old">&lt;div class="commentary"&gt;</span></td><td><span class="new">&lt;commentary&gt; / &lt;prefatory-commentary&gt; / &lt;closing-commentary&gt;</span></td></tr>
+      <tr><td>Definitions</td><td><span class="old">&lt;div class="term_group"&gt;&lt;p class="main_term"&gt;</span></td><td><span class="new">&lt;def-list&gt;&lt;def-item&gt;&lt;term&gt;&lt;def&gt;</span></td></tr>
+      <tr><td>Change insert</td><td><span class="old">&lt;ins data-changed="..."&gt;</span></td><td><span class="new">&lt;insert data-changed="..." data-changed-in="..."&gt;</span></td></tr>
+      <tr><td>Change delete</td><td><span class="old">&lt;p class="deletion_marker"&gt;</span></td><td><span class="new">&lt;p&gt;&lt;delete role="deletion-marker" ...&gt;</span></td></tr>
+      <tr><td>Block change</td><td><span class="old">data-changed attr on section</span></td><td><span class="new">&lt;block-insert&gt; / &lt;block-delete&gt; around &lt;mediaobject&gt;</span></td></tr>
+      <tr><td>Errata</td><td><span class="old">&lt;section class="editorial_changes"&gt;</span></td><td><span class="new">&lt;level-1 role="errata"&gt;</span></td></tr>
+      <tr><td>Relocated (origin)</td><td><span class="old">&lt;a class="relocated_to"&gt;</span></td><td><span class="new">&lt;relocated-to id="..." rid="..."&gt;</span></td></tr>
+      <tr><td>Relocated (dest)</td><td><span class="old">&lt;a class="new_location"&gt;</span></td><td><span class="new">&lt;relocated-from rid="..."&gt;</span></td></tr>
+      <tr><td>Ordered list</td><td><span class="old">&lt;ol class="no_mark"&gt;</span></td><td><span class="new">&lt;ol type="custom"&gt; with &lt;label&gt; in each &lt;li&gt;</span></td></tr>
+      <tr><td>Fractions</td><td><span class="old">&lt;sup&gt;/&lt;sub&gt; or inline text</span></td><td><span class="new">&lt;no-break&gt;1 1/2&lt;/no-break&gt;</span></td></tr>
+      <tr><td>Index entries</td><td><span class="old">&lt;a class="index_ref"&gt;</span></td><td><span class="new">&lt;index-entry&gt;&lt;primaryie&gt;&lt;secondaryie&gt;&lt;tertiaryie&gt;</span></td></tr>
+      <tr><td>Equations (formal)</td><td><span class="old">MathML or image</span></td><td><span class="new">Image only — &lt;equation&gt; with &lt;mediaobject&gt;. Never MathML.</span></td></tr>
+      <tr><td>Equations (informal)</td><td><span class="old">Inline math markup</span></td><td><span class="new">&lt;informal-equation&gt; — image, no titlegroup</span></td></tr>
+      <tr><td>Equations (inline)</td><td><span class="old">Inline markup in table cells</span></td><td><span class="new">&lt;inline-equation&gt; — image only, no titlegroup/where-list</span></td></tr>
+    </table>
+
+  </div>
+
+</main>
+
+<script>
+  // Highlight active nav link based on scroll
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('nav#sidebar a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const link = document.querySelector(`nav#sidebar a[href="#${id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

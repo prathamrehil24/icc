@@ -1,0 +1,20 @@
+{
+  "cache_key": "cf2f72f59796506d3f0d151672895c549006c9988eacde41539ce851baef56a3",
+  "original_file": "uploads/icc_18e46228_ANCRWBM2020P1.xml",
+  "file_name": "icc_18e46228_ANCRWBM2020P1.xml",
+  "cached_at": "2026-05-21T07:05:31.935848",
+  "source_metadata": {
+    "title": "ANCR Water Benchmarks"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 1,
+    "total_input_tokens": 3721,
+    "total_output_tokens": 2047,
+    "total_tokens_used": 5768,
+    "total_cost": 0.0048,
+    "total_flagged_for_review": 8,
+    "average_tokens_per_call": 5768
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,91 @@
+{
+  "job_id": "76dec6cb-dd4a-4b9e-b3dd-57b846fe3c69",
+  "timestamp": "2026-05-15T19:55:28.841863",
+  "input_file": "icc_02739f6a_ANCRWBM2020P1.xml",
+  "model": "GPT-5 Mini",
+  "tokens": {
+    "input": 103039,
+    "output": 76678,
+    "total": 179717,
+    "api_calls": 25,
+    "avg_tokens_per_call": 7188.68
+  },
+  "costs": {
+    "total_usd": 0.1639,
+    "cost_per_api_call": 0.006556,
+    "pricing": {
+      "input_per_1m": 0.4,
+      "output_per_1m": 1.6
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 1708,
+      "elements_with_id": 14,
+      "unique_tags": 25,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "link": 1,
+        "body": 1,
+        "section": 14,
+        "p": 374,
+        "span": 317,
+        "img": 1,
+        "header": 6,
+        "h1": 11,
+        "sup": 2,
+        "a": 20,
+        "div": 13,
+        "ul": 13,
+        "li": 62,
+        "figure": 23,
+        "table": 23,
+        "thead": 23,
+        "tr": 254,
+        "th": 24,
+        "tbody": 23,
+        "td": 462,
+        "br": 36,
+        "ol": 2
+      }
+    },
+    "normalizer": {
+      "total_nodes": 1706,
+      "structural_nodes": 408,
+      "inline_nodes": 1163,
+      "metadata_nodes": 12,
+      "list_nodes": 15,
+      "table_nodes": 23,
+      "image_nodes": 23,
+      "nodes_with_title_info": 12,
+      "max_nesting_level": 12
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 11,
+      "transformed_ids": 12
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 1708,
+    "processing_time_seconds": 0
+  }
+}

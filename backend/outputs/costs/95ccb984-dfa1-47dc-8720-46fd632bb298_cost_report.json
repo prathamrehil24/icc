@@ -1,0 +1,64 @@
+{
+  "job_id": "95ccb984-dfa1-47dc-8720-46fd632bb298",
+  "timestamp": "2026-05-15T15:35:37.696168",
+  "input_file": "input.xml",
+  "model": "Claude Sonnet 4",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "api_calls": 0,
+    "avg_tokens_per_call": 0
+  },
+  "costs": {
+    "total_usd": 0.0,
+    "cost_per_api_call": 0,
+    "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 4,
+      "elements_with_id": 0,
+      "unique_tags": 4,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "html": 1,
+        "body": 1,
+        "section": 1,
+        "h1": 1
+      }
+    },
+    "normalizer": {
+      "total_nodes": 4,
+      "structural_nodes": 2,
+      "inline_nodes": 1,
+      "metadata_nodes": 1,
+      "list_nodes": 0,
+      "table_nodes": 0,
+      "image_nodes": 0,
+      "nodes_with_title_info": 1,
+      "max_nesting_level": 3
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 0,
+      "transformed_ids": 0
+    },
+    "validator": {}
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 4,
+    "processing_time_seconds": 0
+  }
+}

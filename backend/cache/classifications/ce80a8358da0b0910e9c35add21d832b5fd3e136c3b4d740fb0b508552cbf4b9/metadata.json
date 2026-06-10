@@ -1,0 +1,17 @@
+{
+  "cache_key": "ce80a8358da0b0910e9c35add21d832b5fd3e136c3b4d740fb0b508552cbf4b9",
+  "original_file": "/tmp/pytest-of-arunkumart/pytest-4/test_convert_file_success0/input.xml",
+  "file_name": "input.xml",
+  "cached_at": "2026-05-15T08:51:41.034984",
+  "source_metadata": {
+    "root_id": "test_doc"
+  },
+  "classification_stats": {
+    "total_api_calls": 0,
+    "total_tokens_used": 0,
+    "total_cost": 0.0,
+    "total_flagged_for_review": 0,
+    "average_tokens_per_call": 0
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,14 @@
+{
+  "job_id": "1dc3edc8-63ed-400d-b57f-08d14c36546a",
+  "status": "pending",
+  "created_at": "2026-05-15T11:17:11.626531",
+  "updated_at": "2026-05-15T11:17:11.626531",
+  "input_filename": "test.xml",
+  "output_filename": null,
+  "error_message": null,
+  "progress": 0,
+  "current_stage": null,
+  "stage_detail": null,
+  "statistics": null,
+  "validation_enabled": true
+}

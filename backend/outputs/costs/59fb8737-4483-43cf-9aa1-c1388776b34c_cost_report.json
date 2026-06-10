@@ -1,0 +1,98 @@
+{
+  "job_id": "59fb8737-4483-43cf-9aa1-c1388776b34c",
+  "timestamp": "2026-05-16T04:40:08.630273",
+  "input_file": "icc_4ddb72d0_IBC2021P1.xml",
+  "model": "GPT-5 Mini",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "api_calls": 0,
+    "avg_tokens_per_call": 0
+  },
+  "costs": {
+    "total_usd": 0.0,
+    "cost_per_api_call": 0,
+    "pricing": {
+      "input_per_1m": 0.4,
+      "output_per_1m": 1.6
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 145636,
+      "elements_with_id": 10960,
+      "unique_tags": 32,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "level": 1,
+        "link": 1,
+        "body": 1,
+        "section": 5674,
+        "header": 53,
+        "h1": 5528,
+        "span": 49318,
+        "div": 9077,
+        "sup": 3297,
+        "h2": 87,
+        "a": 15711,
+        "ul": 434,
+        "li": 7723,
+        "p": 10960,
+        "figure": 321,
+        "figcaption": 321,
+        "table": 250,
+        "tbody": 250,
+        "tr": 4074,
+        "td": 22010,
+        "br": 1368,
+        "img": 191,
+        "ins": 4107,
+        "ol": 1051,
+        "sub": 2156,
+        "thead": 206,
+        "th": 1438,
+        "blockquote": 24,
+        "font": 1
+      }
+    },
+    "normalizer": {
+      "total_nodes": 144695,
+      "structural_nodes": 25768,
+      "inline_nodes": 103531,
+      "metadata_nodes": 5616,
+      "list_nodes": 1485,
+      "table_nodes": 250,
+      "image_nodes": 322,
+      "nodes_with_title_info": 5616,
+      "max_nesting_level": 19
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 5605,
+      "transformed_ids": 5919
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 145636,
+    "processing_time_seconds": 0
+  }
+}

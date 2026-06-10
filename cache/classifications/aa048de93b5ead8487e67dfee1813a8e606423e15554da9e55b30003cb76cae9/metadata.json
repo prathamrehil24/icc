@@ -1,0 +1,20 @@
+{
+  "cache_key": "aa048de93b5ead8487e67dfee1813a8e606423e15554da9e55b30003cb76cae9",
+  "original_file": "/app/uploads/icc_63f06a51_IGCC2018P2.xml",
+  "file_name": "icc_63f06a51_IGCC2018P2.xml",
+  "cached_at": "2026-06-09T09:16:06.685871",
+  "source_metadata": {
+    "title": "2018 International Green Conservation Code"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 10,
+    "total_input_tokens": 67441,
+    "total_output_tokens": 59841,
+    "total_tokens_used": 127282,
+    "total_cost": 0.1227,
+    "total_flagged_for_review": 211,
+    "average_tokens_per_call": 12728
+  },
+  "cache_version": "1.0"
+}

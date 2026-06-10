@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 show *)",
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -m pytest tests/ -q)",
+      "Bash(python3 validate_outputs.py \"../May 21 Convertion\")"
+    ]
+  }
+}

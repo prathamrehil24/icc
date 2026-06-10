@@ -1,0 +1,88 @@
+{
+  "job_id": "409c5f17-8693-472f-acc7-7634c2129435",
+  "timestamp": "2026-05-15T14:29:39.046368",
+  "input_file": "icc_ed49112b_CNRSPSPPG2021P1.xml",
+  "model": "Claude Sonnet 4",
+  "tokens": {
+    "total": 36993,
+    "api_calls": 5,
+    "avg_tokens_per_call": 7398.6
+  },
+  "costs": {
+    "total_usd": 0.0345,
+    "cost_per_api_call": 0.0069,
+    "pricing": {
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0
+    }
+  },
+  "pipeline": {
+    "parser": {
+      "total_elements": 306,
+      "elements_with_id": 17,
+      "unique_tags": 24,
+      "images": 0,
+      "tables": 0,
+      "unordered_lists": 0,
+      "ordered_lists": 0,
+      "tag_counts": {
+        "iccxml": 1,
+        "head": 1,
+        "title": 1,
+        "link": 1,
+        "body": 1,
+        "section": 12,
+        "p": 45,
+        "span": 45,
+        "img": 9,
+        "header": 1,
+        "h1": 9,
+        "sup": 4,
+        "a": 26,
+        "figure": 8,
+        "figcaption": 6,
+        "div": 6,
+        "ol": 4,
+        "li": 23,
+        "table": 1,
+        "thead": 1,
+        "tr": 7,
+        "th": 18,
+        "tbody": 1,
+        "td": 75
+      }
+    },
+    "normalizer": {
+      "total_nodes": 296,
+      "structural_nodes": 65,
+      "inline_nodes": 185,
+      "metadata_nodes": 10,
+      "list_nodes": 4,
+      "table_nodes": 1,
+      "image_nodes": 8,
+      "nodes_with_title_info": 10,
+      "max_nesting_level": 12
+    },
+    "classifier": {
+      "elements_classified": 0,
+      "batches_processed": 0,
+      "duration_seconds": 0
+    },
+    "transformer": {
+      "total_elements": 9,
+      "transformed_ids": 15
+    },
+    "validator": {
+      "validations_performed": 1,
+      "xsd_validations": 1,
+      "schematron_validations": 1,
+      "valid_documents": 0,
+      "invalid_documents": 1
+    }
+  },
+  "summary": {
+    "status": "completed",
+    "total_elements": 306,
+    "processing_time_seconds": 0
+  }
+}

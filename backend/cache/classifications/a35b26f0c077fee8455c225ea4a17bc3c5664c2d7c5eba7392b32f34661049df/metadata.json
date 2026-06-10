@@ -1,0 +1,20 @@
+{
+  "cache_key": "a35b26f0c077fee8455c225ea4a17bc3c5664c2d7c5eba7392b32f34661049df",
+  "original_file": "uploads/icc_15c9863f_CNRSPSPPG2021P1.xml",
+  "file_name": "icc_15c9863f_CNRSPSPPG2021P1.xml",
+  "cached_at": "2026-05-21T07:09:26.801715",
+  "source_metadata": {
+    "title": "CodeNotes - 2021 Residential Swimming Pool and Spa Permit and Plan Guidelines"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 1,
+    "total_input_tokens": 3592,
+    "total_output_tokens": 2392,
+    "total_tokens_used": 5984,
+    "total_cost": 0.0053,
+    "total_flagged_for_review": 3,
+    "average_tokens_per_call": 5984
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "cache_key": "55de5e602bfcbf6f11d1ac1b20f8e730fca61d899749929baebcbfa79a24ad3d",
+  "original_file": "/app/uploads/icc_55a27499_IBCComm2021P1.xml",
+  "file_name": "icc_55a27499_IBCComm2021P1.xml",
+  "cached_at": "2026-06-09T09:49:13.980300",
+  "source_metadata": {
+    "title": "2021 International Building Code and Commentary Volumes 1 & 2"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 113,
+    "total_input_tokens": 733021,
+    "total_output_tokens": 632562,
+    "total_tokens_used": 1365583,
+    "total_cost": 1.3053,
+    "total_flagged_for_review": 1477,
+    "average_tokens_per_call": 12084
+  },
+  "cache_version": "1.0"
+}

@@ -1,0 +1,20 @@
+{
+  "cache_key": "434cbb3ff5ec58604855932371480be458a4249329498d602bdd812b5ea1072d",
+  "original_file": "uploads/icc_918d78cb_ICC12102023P1.xml",
+  "file_name": "icc_918d78cb_ICC12102023P1.xml",
+  "cached_at": "2026-05-25T14:10:38.216958",
+  "source_metadata": {
+    "title": "ICC/MBI 1210-2023 Standard for Mechanical, Electrical, Plumbing Systems"
+  },
+  "classification_stats": {
+    "model": "gpt-5-mini",
+    "total_api_calls": 4,
+    "total_input_tokens": 24349,
+    "total_output_tokens": 21959,
+    "total_tokens_used": 46308,
+    "total_cost": 0.0449,
+    "total_flagged_for_review": 49,
+    "average_tokens_per_call": 11577
+  },
+  "cache_version": "1.0"
+}
